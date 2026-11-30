@@ -5,6 +5,8 @@ import hashlib
 import json
 import subprocess
 import sys
+import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -65,10 +67,22 @@ def run(gama, work):
     if subprocess.check_output(["git","-C",str(gama),"status","--porcelain"],text=True).strip():
         raise ValueError("dirty source checkout")
     if work.exists(): raise ValueError("output must be new")
-    dispatch_id="SYNTHETIC-"+hashlib.sha256((CAP["source_commit"]+str(work)).encode()).hexdigest()[:20]
-    subprocess.run([sys.executable,"-m","runtime.reference","--work",str(work),"--image",CAP["runtime_image"]],cwd=gama,check=True,timeout=650)
-    subprocess.run(["Rscript",str(gama/"integrations/r/summarise.R"),str(work/"metrics.csv"),str(work/"summary.csv")],check=True,timeout=60)
-    receipt=reconcile(work,dispatch_id)
+    dispatch_id="SYNTHETIC-"+uuid.uuid4().hex
+    events=[]
+    def event(state):
+        events.append({"state":state,"recorded_at":datetime.now(timezone.utc).isoformat()})
+    event("READY"); event("DISPATCHING")
+    try:
+        subprocess.run([sys.executable,"-m","runtime.reference","--work",str(work),"--image",CAP["runtime_image"]],cwd=gama,check=True,timeout=650)
+        subprocess.run(["Rscript",str(gama/"integrations/r/summarise.R"),str(work/"metrics.csv"),str(work/"summary.csv")],check=True,timeout=60)
+        receipt=reconcile(work,dispatch_id)
+        event("COMPLETED")
+    except Exception as exc:
+        event("FAILED")
+        work.mkdir(parents=True,exist_ok=True)
+        (work/"ffos-failure.json").write_text(json.dumps({"dispatch_id":dispatch_id,"state":"FAILED","failure_code":type(exc).__name__,"history":events},indent=2)+"\n")
+        raise
+    receipt["history"]=events
     (work/"ffos-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     print(json.dumps(receipt,indent=2))
     print((work/"summary.csv").read_text())
