@@ -1,0 +1,33 @@
+name: WP04 GAMA pilot evidence handover
+on:
+  push:
+    branches: [devops/gama-wp03]
+    paths: ['.github/workflows/gama-wp04-handover.yml', 'integrations/gama/pilot_handover.py']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Hybrismannen/Gama
+          ref: 3fe3e0c42e0fedf3900ff21f21b0c259f68608b9
+          path: gama-release
+          persist-credentials: false
+      - run: python3 integrations/gama/pilot_handover.py --source gama-release --out "$RUNNER_TEMP/pilot-handover.json"
+      - name: Reject tampered archive
+        run: |
+          echo tampered >> gama-release/evidence/wp04/summary.csv
+          if python3 integrations/gama/pilot_handover.py --source gama-release --out "$RUNNER_TEMP/invalid.json"; then exit 1; fi
+          test ! -f "$RUNNER_TEMP/invalid.json"
+          echo "Tampered archive rejected"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ffos-pilot-handover
+          path: ${{ runner.temp }}/pilot-handover.json
+          retention-days: 7
