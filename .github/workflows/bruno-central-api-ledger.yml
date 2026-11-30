@@ -29,3 +29,8 @@ jobs:
           python3 -m py_compile integrations/bruno/archive_inventory.py
           python3 -m unittest integrations/bruno/test_archive_inventory.py -v
           python3 integrations/bruno/archive_inventory.py --output /tmp/bruno-approved-inventory.json
+
+      - name: Validate sanitized collection reconciliation (offline)
+        run: |
+          python3 -m py_compile integrations/bruno/reconcile_collection.py
+          python3 -m unittest integrations/bruno/test_reconcile_collection.py -v
