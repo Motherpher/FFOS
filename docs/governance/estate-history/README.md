@@ -33,3 +33,9 @@ This is the **entry point for a future Director or DevOps operator**. The histor
 ## Status
 
 The archive branch and CI provide an **initial auditable estate history with traceable sources**. Promotion to `CANONICAL / COMPLETE` needs source-coverage signoff, local/non-GitHub evidence review, full restoration rehearsal and Director approval.
+
+## WP01 safe local Bruno reconciliation
+
+Read [controlled Mac collection reconciliation runbook](BRUNO-LOCAL-RECONCILIATION-RUNBOOK.md) before touching the local collection. The archive branch adds `integrations/bruno/reconcile_collection.py` with offline tests to compare **two independently sanitized OpenCollection trees**. It does not import any original Mac files, expose environment credentials, execute Bruno APIs, or grant permission to sync automatically.
+
+**Current gate:** GitHub code and offline tests verified, but a vetted copy of the real local collection and Director-reviewed discrepancy ledger are pending. Archive is not complete until those external gates pass.
