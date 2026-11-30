@@ -22,13 +22,25 @@ jobs:
           ref: 17c2d8cac7f18787d6a6756d3d4d1dfa2f857676
           path: gama-source
           persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Hybrismannen/Conductellence-
+          ref: 1.0.0
+          path: cdx-source
+          persist-credentials: false
+      - run: |
+          python3 integrations/gama/cdx_probe.py cdx-source > "$RUNNER_TEMP/cdx-reference.json"
+          cat "$RUNNER_TEMP/cdx-reference.json"
       - run: |
           docker pull --platform linux/amd64 gamaplatform/gama@sha256:9afb78e9dda5dbda44dafabcbff13a83fb379e11632419f59d9b0ead53bd5f21
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends r-base-core
       - run: python3 integrations/gama/dispatch.py --gama gama-source --work "$RUNNER_TEMP/gama-wp03"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
         with:
           name: ffos-gama-wp03
-          path: ${{ runner.temp }}/gama-wp03/
+          path: |
+            ${{ runner.temp }}/gama-wp03/
+            ${{ runner.temp }}/cdx-reference.json
           retention-days: 7
