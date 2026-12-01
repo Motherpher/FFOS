@@ -25,6 +25,31 @@ class BlueprintTests(unittest.TestCase):
         c=copy.deepcopy(self.cat)
         c["modules"][0]["default_enabled"]=False
         self.assertIn("UNSAFE_DEFAULT:identity",compose(self.inv,c)["findings"])
+    def test_core_classification_cannot_be_forged_optional_in_both_sources(self):
+        inv=copy.deepcopy(self.inv)
+        cat=copy.deepcopy(self.cat)
+        next(x for x in inv["modules"] if x["id"]=="identity")["requirement"]="OPTIONAL"
+        row=next(x for x in cat["modules"] if x["id"]=="identity")
+        row["classification"]="OPTIONAL"
+        row["default_enabled"]=False
+        result=compose(inv,cat)
+        self.assertIn("CANONICAL_CLASSIFICATION_DRIFT:identity",result["findings"])
+        self.assertIn("CANONICAL_MODULE_MISMATCH:identity",result["findings"])
+        self.assertIn("UNSAFE_DEFAULT:identity",result["findings"])
+        self.assertEqual(next(x for x in result["module_blueprints"] if x["module_id"]=="identity")["classification"],"OPTIONAL")
+
+    def test_optional_classification_cannot_be_forged_core(self):
+        inv=copy.deepcopy(self.inv)
+        cat=copy.deepcopy(self.cat)
+        next(x for x in inv["modules"] if x["id"]=="memory")["requirement"]="CORE"
+        row=next(x for x in cat["modules"] if x["id"]=="memory")
+        row["classification"]="CORE"
+        row["default_enabled"]=True
+        result=compose(inv,cat)
+        self.assertIn("CANONICAL_CLASSIFICATION_DRIFT:memory",result["findings"])
+        self.assertIn("CANONICAL_MODULE_MISMATCH:memory",result["findings"])
+        self.assertIn("UNSAFE_DEFAULT:memory",result["findings"])
+
     def test_denial_case_removed_is_rejected(self):
         c=copy.deepcopy(self.cat)
         c["modules"][0]["mandatory_denial_case"]=""
