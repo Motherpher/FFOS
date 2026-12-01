@@ -46,6 +46,8 @@ jobs:
       - name: WP16 OPTIONAL — OFF semantics and M3/M4/M6 regressions
         if: matrix.lane == 'WP16_OPTIONAL'
         run: |
+          python packages/agent-model/conformance/ama_wp16_optional_exec.py --output "$RUNNER_TEMP/wp16-optional-negative-guards.json"
+          python -m unittest discover -s packages/agent-model/conformance/tests -p "test_ama_wp16_optional_exec.py" -v
           python -m unittest discover -s packages/agent-model/conformance/tests -p "test_m3_*.py" -v
           python -m unittest discover -s packages/agent-model/conformance/tests -p "test_m4_*.py" -v
           python -m unittest discover -s packages/agent-model/conformance/tests -p "test_m6_*.py" -v
