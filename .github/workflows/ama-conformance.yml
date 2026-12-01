@@ -82,6 +82,8 @@ jobs:
         run: python packages/agent-model/conformance/ama_fin02_module_audit.py --output "$RUNNER_TEMP/ama-fin02-modules.json"
       - name: B2 canonical 13 CORE source/test crosswalk (non-authorizing)
         run: python packages/agent-model/conformance/ama_fin02_core_evidence.py --output "$RUNNER_TEMP/ama-fin02-b2-core-crosswalk.json"
+      - name: B2 execute 13 CORE positive/adversarial test pairs (non-authorizing)
+        run: python packages/agent-model/conformance/ama_fin02_core_exec.py --output "$RUNNER_TEMP/ama-fin02-b2-core-executed-tests.json"
       - name: FIN-02 universal module contract catalog (candidate only)
         run: python packages/agent-model/conformance/ama_fin02_catalog_audit.py --output "$RUNNER_TEMP/ama-fin02-catalog.json"
       - name: Canonical M0-M7 source integrity (F8 optional)
@@ -159,6 +161,7 @@ jobs:
             ${{ runner.temp }}/ama-fin02-modules.json
             ${{ runner.temp }}/ama-fin02-catalog.json
             ${{ runner.temp }}/ama-fin02-b2-core-crosswalk.json
+            ${{ runner.temp }}/ama-fin02-b2-core-executed-tests.json
             ${{ runner.temp }}/ama-m0-requirement-evidence.json
             ${{ runner.temp }}/ama-fin01-harp.json
             ${{ runner.temp }}/ama-milestone-integrity.json
