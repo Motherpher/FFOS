@@ -62,3 +62,23 @@ The **third WP was executed as an auditable implementation and control exercise*
 **Superseding, narrow decision:** The Director stated “I accept wp03” after review of the WP03 implementation and terminal report. This accepts the **implementation, test and handover deliverables**, as recorded in [the dated Director decision](BRUNO-R-QGIS-WP03-DIRECTOR-DECISION-2026-12-01.md). This addendum preserves the earlier pre-decision state above as historical evidence.
 
 **Programme interpretation:** WP03 implementation is `DIRECTOR_ACCEPTED_IMPLEMENTATION`; separate end-to-end live **production release remains `HOLD`**. The production evidence manifest must not be changed to `director_decision=APPROVED` because no one-run complete acceptance case or independent artefact readback has been demonstrated. WP01 and WP02 gates remain open. No automatic PR merge or service activation follows from this acceptance.
+
+---
+
+## Post-acceptance execution update — 2026-12-01 (real numerical source-to-GIS milestone)
+
+**Do not rewrite the prior Director acceptance:** the Director accepted the WP03 *implementation and handover deliverables*, not a production end-to-end release. Subsequent WP01/WP02 real executions produced additional credible evidence.
+
+[FF-Spatial source PR #54](https://github.com/Motherpher/FF-Spatial/pull/54) implemented two pinned public Kolada operations matching the **HTTP paths and pagination parameters** of FFOS's Bruno Central API Ledger: municipality `0380` and KPI `N01951` in `2017`. It also added real R `sf` spatial processing and independent numeric/geographic verification with guarded artifact storage.
+
+**Latest actual live run:** [FF-Spatial Actions #46554707914](https://github.com/Motherpher/FF-Spatial/actions/runs/46554707914), source commit `dccf924a64e9948fb78ec57c04e1ea476c9ee44b`, **SUCCESS**. The private downloaded artifact was independently inspected:
+- Kolada Uppsala (`0380`) total population **219914** in 2017 (`N01951`), returned by a live API request.
+- geoBoundaries SWE ADM2 represented **2017**, 290 original features, CC0 metadata.
+- R derived one Uppsala GeoPackage feature in EPSG:3006 with `population_total_2017=219914.0`.
+- SQLite integrity `ok`; normalized KPI and derived output hashes match the independent receipt.
+- Derived GPKG SHA256: `c086d2f0de2944964b0050768ee3eb00bdf982d3e19967a6f48e1fd731482f7e`.
+- Immutable source-independent evidence entry: [`wp01-wp02-bruno-aligned-population-live-46554707914.json`](../../integrations/acceptance/evidence/wp01-wp02-bruno-aligned-population-live-46554707914.json).
+
+**Precisely what this proves:** one genuine, geographically vintage-aligned **direct public API → R transform → GIS numerical attribute and independent readback → private short-lived GitHub artifact** workflow. The cloud request shapes match saved Bruno API definitions, but **Bruno CLI was not executed, FFOS was not the runtime orchestrator, and no real authorised `run_id` was issued by FFOS**. Geographical binding remains unique name only, not a governmental code-to-polygon identity crosswalk. The GitHub Actions artifact is temporary and the Drive job was **SKIPPED**, not a durable cloud object with independent Drive readback.
+
+**WP03 final production disposition remains `HOLD`**. Outstanding gates within the existing three WPs: FFOS runtime/Bruno source admission, authorised municipality polygon code crosswalk and dataset rights, permanent approved storage/run receipt, a correlated FFOS work-order chain and Director separate production acceptance. The successful partial live run must not be used to set `director_decision=APPROVED` in the WP03 production acceptance manifest.
