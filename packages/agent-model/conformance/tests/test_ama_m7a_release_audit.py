@@ -13,8 +13,8 @@ class M7AReadinessTests(unittest.TestCase):
     def test_current_candidate_has_no_false_release_claim(self):
         report = load()
         self.assertEqual(report["original_requirement_count"], 96)
-        self.assertEqual(report["direct_partial_test_evidence_links"], 65)
-        self.assertEqual(len(report["requirements_without_direct_links"]), 31)
+        self.assertEqual(report["direct_partial_test_evidence_links"], 70)
+        self.assertEqual(len(report["requirements_without_direct_links"]), 26)
         self.assertEqual(report["module_count"], 32)
         self.assertEqual(report["module_contracts_fully_completed"], 0)
         self.assertEqual(report["proposed_requirements_pending_acceptance"], 96)
