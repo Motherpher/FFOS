@@ -67,7 +67,7 @@ def compose(inventory:dict,catalog:dict,*,module_configuration=None)->dict:
                          "HOST_DISCHARGE_UNVERIFIED","EXACT_HEAD_EVIDENCE_MISSING"))
         blueprints.append({
             "module_id":ident,"stage":base.get("milestone"),
-            "classification":base.get("requirement"),"default_enabled":core,
+            "classification":expected_classification,"default_enabled":core,
             "required_contract_dimensions":list(REQUIRED_FIELDS),
             "normative_capability":row.get("normative_capability"),
             "mandatory_denial_case":row.get("mandatory_denial_case"),
