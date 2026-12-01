@@ -75,8 +75,18 @@ try {
       innerWidth: window.innerWidth,
       scrollWidth: document.documentElement.scrollWidth,
       mainVisible: Boolean(document.querySelector("#main-content")?.getBoundingClientRect().width),
+      shellColumns: getComputedStyle(document.querySelector(".shell")).gridTemplateColumns.split(" ").length,
+      taskColumns: getComputedStyle(document.querySelector(".directorCardGrid")).gridTemplateColumns.split(" ").length,
     }));
     assert(dimensions.mainVisible);
+    if (label === "tablet-768") {
+      assert.equal(dimensions.shellColumns, 1, "Tablet sidebar must reflow above content");
+      assert.equal(dimensions.taskColumns, 2, "Tablet cards should use two columns");
+    }
+    if (label === "mobile-390") {
+      assert.equal(dimensions.shellColumns, 1);
+      assert.equal(dimensions.taskColumns, 1);
+    }
     assert(dimensions.scrollWidth <= dimensions.innerWidth + 2, "Horizontal overflow at " + label);
     assert(await page.getByRole("heading", { name: "What do you need to do?" }).isVisible());
     await page.screenshot({ path: join(artifactDir, label + ".png"), fullPage: true, animations: "disabled" });
