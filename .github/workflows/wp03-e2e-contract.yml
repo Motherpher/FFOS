@@ -1,0 +1,46 @@
+name: WP03 — Cross-system evidence acceptance contract
+
+on:
+  push:
+    paths:
+      - 'integrations/acceptance/**'
+      - '.github/workflows/wp03-e2e-contract.yml'
+  pull_request:
+    paths:
+      - 'integrations/acceptance/**'
+      - '.github/workflows/wp03-e2e-contract.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate WP03 evidence gate and tampering cases (offline)
+        run: |
+          python3 -m py_compile integrations/acceptance/wp03_e2e_gate.py
+          python3 -m unittest integrations/acceptance/test_wp03_e2e_gate.py -v
+      - name: Verify the actual incomplete evidence stays HOLD
+        shell: bash
+        run: |
+          set +e
+          python3 integrations/acceptance/wp03_e2e_gate.py \
+            --manifest integrations/acceptance/examples/wp03-evidence-current.json \
+            --output /tmp/wp03-evidence-gate.json
+          code=$?
+          set -e
+          test "$code" -eq 2 || { echo "FAIL: an incomplete programme was not held"; exit 1; }
+          python3 - <<'PY'
+          import json
+          r=json.load(open("/tmp/wp03-evidence-gate.json", encoding="utf-8"))
+          assert r["decision"] == "HOLD"
+          assert r["receipt_count"] == 0
+          assert len(r["blockers"]) >= 7
+          print("PASS: incomplete live evidence correctly held; no release accepted")
+          PY
