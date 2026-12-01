@@ -1,0 +1,41 @@
+{
+  "schema": "ffos.integration.evidence.gama-headless-gender-v1",
+  "observed_at_utc": "2026-12-01",
+  "source_repo": "Motherpher/FF-Spatial",
+  "source_review": "https://github.com/Motherpher/FF-Spatial/pull/56",
+  "live_run": "https://github.com/Motherpher/FF-Spatial/actions/runs/46556621639",
+  "github_run_id": 46556621639,
+  "head_commit": "c3a36d0364042cc8caa2e88e8520d38468ac62fa",
+  "live_status": "SUCCESS",
+  "upstream_verified_gender_run": 46555708128,
+  "upstream_gpkg_sha256": "7ccaa66c9bcd402e8c0dfb58d0f74f5a9567cabe00c7ef05483f1fa47261e071",
+  "gaml_sha256": "23a12185aa848033272c62aaffd61d92543c71aa4048c3fab06e294a7b23af02",
+  "runtime": "GAMA headless via Docker gamaplatform/gama:latest",
+  "observed_docker_image_id": "sha256:9afb78e9dda5dbda44dafabcbff13a83fb379e11632419f59d9b0ead53bd5f21",
+  "result_csv_sha256": "663dd289b8c0b0d965024926bcd47e0b700851a4b4a2b903fd3f99d5aacc15fb",
+  "independent_receipt_sha256": "3f5eeaf9b8d2a0e5b89dd5cdade6da9e6a1839f1e8a9081e6e47d19a66a61951",
+  "result": {
+    "total": 219914,
+    "men": 108617,
+    "women": 111297,
+    "gama_cohort_sum": 219914,
+    "difference": 0,
+    "aggregate_agents": 2
+  },
+  "artifact": {
+    "name": "ffspatial-gama-gender-46556621639",
+    "id": 15442539327,
+    "retention_days": 14,
+    "download_inspected": true
+  },
+  "acceptance_classification": "TRUE_GAMA_HEADLESS_AGGREGATE_COHORT_LIVE_PASS",
+  "limits": [
+    "Two aggregate cohort agents, not individual persons",
+    "No demographic dynamics or forecast",
+    "GAMA consumes values read from GPKG, not spatial geometry inside GAMA",
+    "Source 2017 municipality shape binding still name-only and unofficial",
+    "Bruno CLI and FFOS orchestrator absent in this run",
+    "No durable Drive archive or Director production signoff"
+  ],
+  "wp03_production_release": "HOLD"
+}
