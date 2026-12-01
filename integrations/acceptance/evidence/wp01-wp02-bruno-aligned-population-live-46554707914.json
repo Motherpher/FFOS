@@ -1,0 +1,71 @@
+{
+  "schema": "ffos.integration.evidence.bruno-aligned-kpi-gis-pilot.v1",
+  "observed_at_utc": "2026-12-01T01:39:00Z",
+  "audit_type": "DOWNLOADED_ACTIONS_ARTIFACT_AND_INDEPENDENT_GPKG_VALUE_HASH_READBACK",
+  "source_repo": "Motherpher/FF-Spatial",
+  "source_pr": "https://github.com/Motherpher/FF-Spatial/pull/54",
+  "source_commit": "dccf924a64e9948fb78ec57c04e1ea476c9ee44b",
+  "github_run_id": 46554707914,
+  "run_url": "https://github.com/Motherpher/FF-Spatial/actions/runs/46554707914",
+  "workflow_conclusion": "success",
+  "artifact_name": "ffspatial-population-46554707914",
+  "artifact_id": 15443225768,
+  "artifact_retention_days": 14,
+  "bruno_contracts": [
+    {
+      "operation": "02 Municipality Lookup",
+      "url": "https://api.kolada.se/v3/municipality/0380?page=1&per_page=100",
+      "code_path": "gateway/municipality_identity_pilot.py"
+    },
+    {
+      "operation": "08 KPI by Municipality and Year",
+      "url": "https://api.kolada.se/v3/data/kpi/N01951/municipality/0380/year/2017?page=1&per_page=100",
+      "code_path": "gateway/kolada_population_2017.py"
+    }
+  ],
+  "bruno_cli_executed": false,
+  "ffos_orchestrator_invoked": false,
+  "statistic": {
+    "provider": "Kolada (RKA)",
+    "municipality_id": "0380",
+    "municipality_name": "Uppsala",
+    "kpi_id": "N01951",
+    "year": 2017,
+    "gender": "T",
+    "population_total": 219914
+  },
+  "boundary": {
+    "provider": "geoBoundaries gbOpen",
+    "source_id": "SWE-ADM2-70781695",
+    "represented_year": 2017,
+    "reported_license": "CC0 1.0",
+    "source_coverage": 290,
+    "match_basis": "unique exact name not official municipal code"
+  },
+  "output": {
+    "format": "GeoPackage",
+    "file": "uppsala_population_2017_name_match.gpkg",
+    "crs": "EPSG:3006",
+    "feature_count": 1,
+    "numeric_readback_verified": true,
+    "sqlite_integrity_ok": true,
+    "sha256": "c086d2f0de2944964b0050768ee3eb00bdf982d3e19967a6f48e1fd731482f7e"
+  },
+  "hashes": {
+    "source_geojson": "1325bc00e83aa333877edfb7435e173d8f4b4c17a85e3a057c8dbda36e746c0c",
+    "kpi_normalized": "5480c131072417a5d68c4fb3ed069a8792f0db92f9af174a1694d6adc56d855c",
+    "municipality_identity": "e92644478da3b3eedd370318fcbfc60dfa0f2a7e37e2a60077a7a9c7cfdd4227",
+    "r_provenance": "9ab782416dbc79de2230e0ded51d06984503f089ced746f08ba1e736aebc32c4",
+    "independent_verification": "e180d9e5d8c85e0aeed8047cc500dc9929a7f83d20a2fc06ab5f07855e8be03e"
+  },
+  "conclusions": {
+    "same_run_api_to_r_gis_and_temporary_artifact": true,
+    "statistical_value_joined": true,
+    "official_geography_code_crosswalk_verified": false,
+    "persistent_cloud_storage_verified": false,
+    "full_ffos_bruno_integration_verified": false,
+    "director_wp03_production_release_accepted": false
+  },
+  "final_e2e_disposition": "HOLD",
+  "source_note": "True live API/R/GIS/temp-storage execution. This does not certify FFOS runtime or durable production release."
+}
