@@ -1,0 +1,75 @@
+name: AMA WP16 parallel construction and WP17 preparation
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/ama-v02-canonical-reconcile-20261030
+    paths:
+      - "packages/agent-model/**"
+      - "docs/roadmap/AMA-*"
+      - ".github/workflows/ama-wp16-wp17-parallel.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  wp16-wp17-evidence:
+    name: "${{ matrix.lane }} — non-authorizing"
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [WP16_CORE, WP16_OPTIONAL, WP16_INTEGRATION, WP17_PREPARATION]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Record immutable head and Python toolchain
+        run: |
+          echo "EXPECTED_SHA=${{ github.sha }}"
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          python --version
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned conformance requirements
+        run: python -m pip install -r packages/agent-model/conformance/requirements.txt
+      - name: WP16 CORE — candidate contracts and adversarial unit tests
+        if: matrix.lane == 'WP16_CORE'
+        run: |
+          python packages/agent-model/conformance/ama_fin02_core_evidence.py --output "$RUNNER_TEMP/wp16-core-mapping.json"
+          python packages/agent-model/conformance/ama_fin02_core_exec.py --output "$RUNNER_TEMP/wp16-core-execution.json"
+          python -m unittest discover -s packages/agent-model/conformance/tests -p "test_ama_fin02_*.py" -v
+          python -m unittest discover -s packages/agent-model/conformance/tests -p "test_m1_contracts.py" -v
+          python -m unittest discover -s packages/agent-model/conformance/tests -p "test_m2_authorization.py" -v
+      - name: WP16 OPTIONAL — OFF semantics and M3/M4/M6 regressions
+        if: matrix.lane == 'WP16_OPTIONAL'
+        run: |
+          python -m unittest discover -s packages/agent-model/conformance/tests -p "test_m3_*.py" -v
+          python -m unittest discover -s packages/agent-model/conformance/tests -p "test_m4_*.py" -v
+          python -m unittest discover -s packages/agent-model/conformance/tests -p "test_m6_*.py" -v
+          python packages/agent-model/conformance/ama_fin02_module_audit.py --output "$RUNNER_TEMP/wp16-optional-gap-report.json"
+      - name: WP16 INTEGRATION — portable construction and M0-M7 evidence
+        if: matrix.lane == 'WP16_INTEGRATION'
+        run: |
+          python -m unittest discover -s packages/agent-model/conformance/tests -p "test_ama_blueprint.py" -v
+          python -m unittest discover -s packages/agent-model/conformance/tests -p "test_m5_evaluation.py" -v
+          python packages/agent-model/conformance/ama_milestone_integrity.py --output "$RUNNER_TEMP/wp16-milestone-integrity.json"
+          python packages/agent-model/conformance/ama_requirement_evidence.py --output "$RUNNER_TEMP/wp16-fin01-gap-report.json"
+      - name: WP17 PREPARATION — fail-closed independent assurance readiness
+        if: matrix.lane == 'WP17_PREPARATION'
+        run: |
+          python packages/agent-model/conformance/ama_wp_terminal_gate.py --source-head "${{ github.sha }}" --output "$RUNNER_TEMP/wp17-preparation-hold.json"
+          python -m unittest discover -s packages/agent-model/conformance/tests -p "test_ama_wp_terminal_gate.py" -v
+          python packages/agent-model/conformance/ama_fin02_catalog_audit.py --output "$RUNNER_TEMP/wp17-catalog-non-acceptance.json"
+          python packages/agent-model/conformance/ama_m7a_release_audit.py --output "$RUNNER_TEMP/wp17-m7a-non-acceptance.json"
+      - name: Publish parallel evidence (not approval)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: "${{ matrix.lane }}-source-evidence"
+          path: |
+            ${{ runner.temp }}/wp16-*.json
+            ${{ runner.temp }}/wp17-*.json
+          if-no-files-found: ignore
