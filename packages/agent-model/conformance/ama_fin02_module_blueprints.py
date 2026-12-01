@@ -7,7 +7,7 @@ candidates until separately authenticated and tested.
 from __future__ import annotations
 import json
 from pathlib import Path
-from ama_fin02_semantic_modules import validate_module_contracts
+from ama_fin02_semantic_modules import validate_module_contracts, CANONICAL_CORE, CONTROLS
 
 ROOT=Path(__file__).resolve().parents[3]
 REQUIRED_FIELDS=("version_pinned_configuration","explicit_authority_scope",
@@ -19,7 +19,8 @@ def compose(inventory:dict,catalog:dict,*,module_configuration=None)->dict:
     source={row.get("id"):row for row in inventory.get("modules",[]) if isinstance(row,dict)}
     rows=catalog.get("modules",[])
     ids=[r.get("id") for r in rows if isinstance(r,dict)]
-    if len(source)!=32 or len(rows)!=32 or len(set(ids))!=32 or set(source)!=set(ids):
+    if (len(source)!=32 or len(rows)!=32 or len(set(ids))!=32 or
+        set(source)!=set(ids) or set(source)!=set(CONTROLS)):
         findings.append("NOT_EXACT_CANONICAL_32_MODULES")
     semantic = (validate_module_contracts(inventory,module_configuration)
                 if module_configuration is not None else None)
@@ -35,8 +36,11 @@ def compose(inventory:dict,catalog:dict,*,module_configuration=None)->dict:
         if not base:
             findings.append("UNREGISTERED_MODULE:"+str(ident))
             continue
-        core=base.get("requirement")=="CORE"
-        if row.get("classification")!=base.get("requirement") or row.get("stage")!=base.get("milestone"):
+        core=ident in CANONICAL_CORE
+        expected_classification="CORE" if core else "OPTIONAL"
+        if base.get("requirement")!=expected_classification:
+            findings.append("CANONICAL_CLASSIFICATION_DRIFT:"+ident)
+        if row.get("classification")!=expected_classification or row.get("stage")!=base.get("milestone"):
             findings.append("CANONICAL_MODULE_MISMATCH:"+ident)
         if row.get("default_enabled") is not core:
             findings.append("UNSAFE_DEFAULT:"+ident)
