@@ -28,6 +28,30 @@ class CatalogTests(unittest.TestCase):
         catalog["modules"].pop()
         self.assertIn("CATALOG_32_IDENTITY_MISMATCH",audit(self.inventory,catalog)["findings"])
 
+    def test_source_and_catalog_cannot_collude_to_disable_core(self):
+        inv=copy.deepcopy(self.inventory)
+        cat=copy.deepcopy(self.catalog)
+        next(x for x in inv["modules"] if x["id"]=="identity")["requirement"]="OPTIONAL"
+        row=next(x for x in cat["modules"] if x["id"]=="identity")
+        row["classification"]="OPTIONAL"
+        row["default_enabled"]=False
+        result=audit(inv,cat)
+        self.assertIn("CANONICAL_CLASSIFICATION_DRIFT:identity",result["findings"])
+        self.assertIn("CLASSIFICATION_MISMATCH:identity",result["findings"])
+        self.assertIn("INVALID_DEFAULT:identity",result["findings"])
+
+    def test_source_and_catalog_cannot_collude_to_enable_optional(self):
+        inv=copy.deepcopy(self.inventory)
+        cat=copy.deepcopy(self.catalog)
+        next(x for x in inv["modules"] if x["id"]=="memory")["requirement"]="CORE"
+        row=next(x for x in cat["modules"] if x["id"]=="memory")
+        row["classification"]="CORE"
+        row["default_enabled"]=True
+        result=audit(inv,cat)
+        self.assertIn("CANONICAL_CLASSIFICATION_DRIFT:memory",result["findings"])
+        self.assertIn("CLASSIFICATION_MISMATCH:memory",result["findings"])
+        self.assertIn("INVALID_DEFAULT:memory",result["findings"])
+
     def test_optional_default_on_denied(self):
         catalog=copy.deepcopy(self.catalog)
         entry=next(x for x in catalog["modules"] if x["id"]=="memory")
