@@ -54,3 +54,11 @@ The current example evidence manifest lacks these correlated receipts by design.
 ## Final statement
 
 The **third WP was executed as an auditable implementation and control exercise**. Its core release condition — a single rights-cleared, independently verified Bruno/API → R → compatible GIS → durable object → FFOS run — **is not presently demonstrated**. No Director final release decision is recorded or inferred. The archive and implementation remain review candidates, not an accepted production system.
+
+---
+
+## Subsequent Director implementation acceptance — 2026-12-01
+
+**Superseding, narrow decision:** The Director stated “I accept wp03” after review of the WP03 implementation and terminal report. This accepts the **implementation, test and handover deliverables**, as recorded in [the dated Director decision](BRUNO-R-QGIS-WP03-DIRECTOR-DECISION-2026-12-01.md). This addendum preserves the earlier pre-decision state above as historical evidence.
+
+**Programme interpretation:** WP03 implementation is `DIRECTOR_ACCEPTED_IMPLEMENTATION`; separate end-to-end live **production release remains `HOLD`**. The production evidence manifest must not be changed to `director_decision=APPROVED` because no one-run complete acceptance case or independent artefact readback has been demonstrated. WP01 and WP02 gates remain open. No automatic PR merge or service activation follows from this acceptance.
