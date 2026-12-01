@@ -39,3 +39,14 @@ The archive branch and CI provide an **initial auditable estate history with tra
 Read [controlled Mac collection reconciliation runbook](BRUNO-LOCAL-RECONCILIATION-RUNBOOK.md) before touching the local collection. The archive branch adds `integrations/bruno/reconcile_collection.py` with offline tests to compare **two independently sanitized OpenCollection trees**. It does not import any original Mac files, expose environment credentials, execute Bruno APIs, or grant permission to sync automatically.
 
 **Current gate:** GitHub code and offline tests verified, but a vetted copy of the real local collection and Director-reviewed discrepancy ledger are pending. Archive is not complete until those external gates pass.
+
+## Subsequent primary runtime evidence — 2026-12-01
+
+The earlier `2026-11-20` historical reconstruction is preserved as an original snapshot. A newer **quantitative one-run integration** is independently evidenced in [FF-Spatial live run #46554707914](https://github.com/Motherpher/FF-Spatial/actions/runs/46554707914), [FF-Spatial PR #54](https://github.com/Motherpher/FF-Spatial/pull/54) and [FFOS WP03 audit PR #133](https://github.com/Motherpher/FFOS/pull/133).
+
+- Kolada 2017 population `N01951` in Uppsala (`0380`) **219914**; both API requests matched the HTTP request/pagination shapes of the FFOS Bruno Central API Ledger.
+- R `sf` created one EPSG:3006 GeoPackage polygon using 2017 geoBoundaries SWE ADM2; independent numeric and geometry readback verified. Derived SHA256: `c086d2f0de2944964b0050768ee3eb00bdf982d3e19967a6f48e1fd731482f7e`.
+- GH Actions artifact `ffspatial-population-46554707914` was produced and downloaded/inspected.
+- **Critical scope boundary:** this was a direct public API execution, **not** Bruno CLI or FFOS orchestrator activation; geographic join used an exact name, not an authoritative municipality-code crosswalk; Drive publishing was skipped and GitHub artifact is 14-day temporary storage. WP03 **production acceptance remains HOLD**.
+
+This dated addition supersedes stale pre-pilot *component-runtime* statements only; it does not declare the entire archive restored, accepted or live.
