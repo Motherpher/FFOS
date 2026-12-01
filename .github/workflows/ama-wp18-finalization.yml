@@ -1,0 +1,70 @@
+name: AMA WP18 finalization — parallel gated evidence
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/ama-v02-canonical-reconcile-20261030
+    paths:
+      - "packages/agent-model/**"
+      - "docs/roadmap/AMA-*"
+      - ".github/workflows/ama-wp18-finalization.yml"
+permissions:
+  contents: read
+jobs:
+  wp18-evidence:
+    name: "${{ matrix.lane }} — no release authorization"
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [WP18_MODULES, WP18_DISTRIBUTION, WP18_FIN01, WP18_RELEASE_GATE]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pin immutable checkout
+        run: test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+      - name: Install pinned JSON Schema evaluator
+        run: python -m pip install -r packages/agent-model/conformance/requirements.txt
+      - name: WP18 MODULES — 13 CORE and 19 OPTIONAL candidate evidence
+        if: matrix.lane == 'WP18_MODULES'
+        run: |
+          python packages/agent-model/conformance/ama_fin02_core_exec.py --output "$RUNNER_TEMP/wp18-core-tests.json"
+          python packages/agent-model/conformance/ama_wp16_optional_exec.py --output "$RUNNER_TEMP/wp18-optional-tests.json"
+          python packages/agent-model/conformance/ama_fin02_module_audit.py --output "$RUNNER_TEMP/wp18-32-module-gaps.json"
+          python -m unittest discover -s packages/agent-model/conformance/tests -p "test_ama_fin02_*.py" -v
+      - name: WP18 DISTRIBUTION — build deterministic portable candidate and fresh smoke
+        if: matrix.lane == 'WP18_DISTRIBUTION'
+        run: |
+          python -m unittest discover -s packages/agent-model/conformance/tests -p "test_ama_wp18_package.py" -v
+          python packages/agent-model/conformance/ama_wp18_package.py --output "$RUNNER_TEMP/ama-portable-0.2.0-candidate.zip" --report "$RUNNER_TEMP/wp18-archive-integrity.json"
+          python packages/agent-model/conformance/ama_wp18_package.py --verify "$RUNNER_TEMP/ama-portable-0.2.0-candidate.zip" --report "$RUNNER_TEMP/wp18-archive-reverify.json"
+          python packages/agent-model/conformance/ama_wp18_smoke.py --archive "$RUNNER_TEMP/ama-portable-0.2.0-candidate.zip" --output "$RUNNER_TEMP/wp18-portable-smoke.json"
+          python packages/agent-model/conformance/ama_distribution.py
+      - name: WP18 FIN01 — HARP and structural integration
+        if: matrix.lane == 'WP18_FIN01'
+        run: |
+          python packages/agent-model/conformance/ama_requirement_evidence.py --output "$RUNNER_TEMP/wp18-fin01-direct-evidence.json"
+          python packages/agent-model/conformance/ama_fin01_harp_source_audit.py --output "$RUNNER_TEMP/wp18-fin01-harp.json"
+          python packages/agent-model/conformance/ama_milestone_integrity.py --output "$RUNNER_TEMP/wp18-m0-m7-integrity.json"
+          python packages/agent-model/conformance/ama_architecture_compatibility.py --output "$RUNNER_TEMP/wp18-compatibility.json"
+          python -m unittest discover -s packages/agent-model/conformance/tests -p "test_ama_blueprint.py" -v
+      - name: WP18 RELEASE GATE — fail closed and publish blockers
+        if: matrix.lane == 'WP18_RELEASE_GATE'
+        run: |
+          python -m unittest discover -s packages/agent-model/conformance/tests -p "test_ama_wp18_release_preflight.py" -v
+          python packages/agent-model/conformance/ama_wp18_release_preflight.py --source-head "${{ github.sha }}" --output "$RUNNER_TEMP/wp18-release-HOLD.json"
+          python packages/agent-model/conformance/ama_wp_terminal_gate.py --source-head "${{ github.sha }}" --output "$RUNNER_TEMP/wp18-wp16-wp17-dependencies.json"
+      - name: Upload immutable-head candidate evidence — not acceptance
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: "${{ matrix.lane }}-candidate-evidence"
+          path: |
+            ${{ runner.temp }}/wp18-*.json
+            ${{ runner.temp }}/ama-portable-0.2.0-candidate.zip
+          if-no-files-found: ignore
