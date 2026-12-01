@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FFOS · Director Experience — Read-only prototype</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:light;--bg:#f4f4f2;--surface:#fff;--ink:#172427;--muted:#516266;--line:#dce1df;--accent:#155b55;--focus:#bc6422;--soft:#ebf3f0}
+*{box-sizing:border-box}html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}
+.skip{position:absolute;left:-9999px;top:0;padding:12px;background:white}.skip:focus{left:10px;z-index:10}
+header{background:#152c2c;color:white;padding:25px max(22px,calc((100vw - 1200px)/2))}
+.eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#b8d5cd}
+header h1{font-size:clamp(1.7rem,3.8vw,3rem);line-height:1.12;margin:9px 0}
+header p{max-width:760px;color:#e1e9e6}
+main{max-width:1200px;margin:0 auto;padding:24px 22px 72px}
+.notice{padding:14px 18px;background:#fff0dd;border-left:5px solid #ac5a20;font-size:.95rem;margin-bottom:24px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}button{font:inherit;border:1px solid #9faeaa;border-radius:10px;padding:10px 15px;cursor:pointer;background:white;color:var(--ink);font-weight:650}button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:white}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+section[role="tabpanel"]{display:none}section[role="tabpanel"].active{display:block}
+h2{font-size:1.7rem;line-height:1.2;margin:0 0 10px}.intro{max-width:770px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.card h3{margin:0 0 10px}.card p{margin:5px 0 12px}.card .meta{font-size:.82rem;color:var(--muted)}
+.badge{font-size:.75rem;display:inline-block;background:var(--soft);border:1px solid #c9ded6;color:#184d45;padding:3px 8px;border-radius:100px;font-weight:700;letter-spacing:.015em}
+.badge.hold{background:#fff1df;border-color:#ecd0aa;color:#864514}.badge.none{background:#edf0f1;border-color:#cdd7db;color:#3b4e56}
+.details{margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:12px;background:white}
+summary{font-weight:700;cursor:pointer}.small{font-size:.85rem;color:var(--muted)}
+footer{margin-top:32px;border-top:1px solid var(--line);padding-top:15px;font-size:.9rem;color:var(--muted)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:20px 14px}header{padding:26px 16px}nav button{flex:1 1 43%;padding:12px 8px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="eyebrow">Form &amp; Flöde Operating System · UX02 concept</div><h1>What do you need to do?</h1><p>A simpler entrance to complex work. Find the owning record, understand what is ready, and see the next safe action—without treating a dashboard as authority.</p></header>
+<main id="main">
+<div class="notice" role="note"><strong>Read-only interaction prototype — not the FFOS application.</strong> Example items are fixed, dated source references from 1 December 2026. No live status feed, credentials, approvals, dispatch, repository edits or project mutations. GitHub links may require authorisation.</div>
+<p class="small">Choose a task. Underlying source remains authoritative; labels on this screen are explanations, not lifecycle or permission states.</p>
+<nav role="tablist" aria-label="Choose a Director task">
+<button type="button" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" tabindex="0">Overview</button>
+<button type="button" id="tab-work" role="tab" aria-selected="false" aria-controls="panel-work" tabindex="-1">Work</button>
+<button type="button" id="tab-decisions" role="tab" aria-selected="false" aria-controls="panel-decisions" tabindex="-1">Decisions</button>
+<button type="button" id="tab-risks" role="tab" aria-selected="false" aria-controls="panel-risks" tabindex="-1">Risks</button>
+<button type="button" id="tab-systems" role="tab" aria-selected="false" aria-controls="panel-systems" tabindex="-1">Systems</button>
+<button type="button" id="tab-evidence" role="tab" aria-selected="false" aria-controls="panel-evidence" tabindex="-1">Evidence</button>
+</nav>
+<section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" class="active" tabindex="0"><h2>Understand the situation</h2><p class="intro">Start with the portfolio for work visibility. For actual decisions, open the owning issue and inspect its current evidence. The cards below are illustrative—not today's live workload.</p>
+<div class="grid">
+<article class="card"><span class="badge">Source work</span><h3>Director Experience</h3><p>One concrete example of active source-owned UX work with a defined mandate and work packages.</p><p><a href="https://github.com/Motherpher/FFOS/issues/139">Open FFOS issue #139</a></p><p class="meta">This prototype cannot know the issue's current outcome.</p></article>
+<article class="card"><span class="badge none">Planning projection</span><h3>Estate Portfolio</h3><p>Work visibility and planning, not the native ProjectHub app and not Director approval.</p><p><a href="https://github.com/orgs/Motherpher/projects/2">Open the Estate Portfolio</a></p><p class="meta">Requires appropriate GitHub permissions.</p></article>
+</div></section>
+<section id="panel-work" role="tabpanel" aria-labelledby="tab-work" tabindex="0"><h2>Find and continue work</h2><p class="intro">Choose the owning issue or work package. Check mandate and constraints first; implement on the authorised source path and attach verification evidence.</p>
+<div class="grid">
+<article class="card"><span class="badge">Issue first</span><h3>Current FFOS work</h3><p>Use the actual Issue and linked PR rather than create a second work object from this screen.</p><a href="https://github.com/Motherpher/FFOS/issues/139">Open Director UX assignment</a></article>
+<article class="card"><span class="badge none">Procedure</span><h3>How to operate a WP</h3><p>Check scope, dependency, authority, execution, verification, then source-owned acceptance.</p><a href="https://github.com/Motherpher/FFOS/blob/main/docs/operator/FFOS-OPERATOR-MANUAL-v1.0.md#4-operating-a-governed-work-package">Read operating procedure</a></article>
+</div></section>
+<section id="panel-decisions" role="tabpanel" aria-labelledby="tab-decisions" tabindex="0"><h2>What needs your decision?</h2><p class="intro">Decision queues are for finding work. An approval exists only when recorded through its applicable source and authority.</p>
+<div class="grid">
+<article class="card"><span class="badge hold">Source review pending</span><h3>Estate documentation WO-002</h3><p>See source Issue #48 for historic DG-01/DG-02 pending states and current decision evidence. This demo makes no current acceptance claim.</p><a href="https://github.com/Motherpher/FFOS/issues/48">Inspect source workorder</a></article>
+<article class="card"><span class="badge none">No action button</span><h3>Approval is not a click here</h3><p>Review mandate, impact, authorisation and proof. This prototype has no capacity to record or approve a consequential decision.</p><a href="https://github.com/Motherpher/FFOS/blob/main/docs/operator/FFOS-OPERATOR-MANUAL-v1.0.md#7-governance-evidence-and-acceptance">Read decision evidence requirements</a></article>
+</div></section>
+<section id="panel-risks" role="tabpanel" aria-labelledby="tab-risks" tabindex="0"><h2>What is blocked?</h2><p class="intro">A blocker needs an owning source, missing evidence and a safe next action—not merely a warning colour.</p>
+<div class="grid"><article class="card"><span class="badge hold">External source-owned hold</span><h3>CDX runtime enforcement</h3><p>Repository anchors and CI are different from runtime policy enforcement. Check actual controls, tests and effect receipts with CDX.</p><a href="https://github.com/Hybrismannen/Conductellence-/issues/7">Open CDX blocker and requirements</a></article>
+<article class="card"><span class="badge none">Access unknown</span><h3>Can't open a private work item?</h3><p>Record access limitations. Do not treat unavailable data as proof there is no work, no risk or no approval.</p><a href="https://github.com/Motherpher/FFOS/issues">Open FFOS issue index</a></article>
+</div></section>
+<section id="panel-systems" role="tabpanel" aria-labelledby="tab-systems" tabindex="0"><h2>What can actually be used?</h2><p class="intro">A software model, a database role and a deployed app are different conditions. This is a fixed source interpretation, not a live health panel.</p>
+<div class="grid">
+<article class="card"><span class="badge">GitHub collaboration</span><h3>FFOS Issues and PRs</h3><p>Source and work coordination are accessible to correctly authorised collaborators.</p><a href="https://github.com/Motherpher/FFOS">Open repository</a></article>
+<article class="card"><span class="badge hold">Application not deployed</span><h3>Native ProjectHub</h3><p>Accepted internal source baseline and restricted database progress. A generally available app runtime is not established by that source.</p><a href="https://github.com/Motherpher/FFOS/blob/main/modules/projecthub/README.md">Inspect ProjectHub source</a></article>
+<article class="card"><span class="badge none">STAGED</span><h3>FFOS Web</h3><p>The route plan is not a production URL.</p><a href="https://github.com/Motherpher/FFOS/blob/main/apps/web/README.md">Inspect staged shell</a></article>
+<article class="card"><span class="badge none">RESERVED</span><h3>Pius integration</h3><p>No 'Run Pius' action. The FFOS source explicitly reserves the room until the integration contract exists.</p><a href="https://github.com/Motherpher/FFOS/blob/main/README.md">Read current FFOS boundaries</a></article>
+</div></section>
+<section id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" tabindex="0"><h2>What has really been verified?</h2><p class="intro">For any consequential claim inspect source, execution proof, decision authority and next allowed state. Never substitute GitHub 'Done' for approval.</p>
+<div class="grid">
+<article class="card"><span class="badge none">Source → tests → decision</span><h3>Evidence requirements</h3><p>Trace source object, commit, test receipt, deployed provider observation if claimed, and decision reference.</p><a href="https://github.com/Motherpher/FFOS/blob/main/docs/operator/FFOS-OPERATOR-MANUAL-v1.0.md#7-governance-evidence-and-acceptance">Open the evidence checklist</a></article>
+<article class="card"><span class="badge none">No automatic certification</span><h3>ProjectHub production work</h3><p>The production definition of done is separate from merged internal baseline code.</p><a href="https://github.com/Motherpher/FFOS/issues/102">Review production requirements</a></article>
+</div></section>
+<details class="details"><summary>Need the architecture and complete control rules?</summary><p>Use the <a href="https://github.com/Motherpher/FFOS/blob/main/docs/operator/README.md">operator handbook</a>, <a href="https://github.com/Motherpher/FFOS/blob/main/docs/specifications/OBJECT-MODEL.md">object model</a> and <a href="https://github.com/Motherpher/FFOS/blob/main/docs/architecture/FFOS-ESTATE-AUTHORITY-TOPOLOGY.md">authority topology</a>. These remain the deeper source-led layer and are not recreated by the prototype.</p></details>
+<footer>FFOS-UX-DIRECTOR-001 · UX02 concept · 2026-12-01 · Static examples, no network status reads, no login and no mutations. External GitHub links open the source record. This file is intentionally not an FFOS runtime endpoint.</footer>
+</main>
+<script>
+(function(){
+const tabs=Array.from(document.querySelectorAll('[role="tab"]'));
+const panels=Array.from(document.querySelectorAll('[role="tabpanel"]'));
+function activate(i,focus){
+tabs.forEach((tab,k)=>{const on=k===i;tab.setAttribute("aria-selected",String(on));tab.tabIndex=on?0:-1;});
+panels.forEach((panel,k)=>{panel.classList.toggle("active",k===i);});
+if(focus)tabs[i].focus();
+}
+tabs.forEach((tab,i)=>{
+tab.addEventListener("click",()=>activate(i,false));
+tab.addEventListener("keydown",event=>{
+let index=i;
+if(event.key==="ArrowRight")index=(i+1)%tabs.length;
+else if(event.key==="ArrowLeft")index=(i+tabs.length-1)%tabs.length;
+else if(event.key==="Home")index=0;
+else if(event.key==="End")index=tabs.length-1;
+else return;
+event.preventDefault();activate(index,true);
+});
+});
+})();
+</script>
+</body>
+</html>
