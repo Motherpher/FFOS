@@ -12,7 +12,7 @@ from ama_milestone_integrity import load as milestone_integrity
 from ama_requirement_evidence import load as requirement_evidence
 from ama_blueprint_semantics import audit as audit_semantics
 from ama_realm import check_realm
-from ama_fin02_semantic_modules import validate_module_contracts
+from ama_fin02_semantic_modules import validate_module_contracts, CANONICAL_CORE, CONTROLS
 
 ROOT = Path(__file__).resolve().parents[3]
 MODEL = ROOT / "packages" / "agent-model"
@@ -41,7 +41,15 @@ def assemble(bundle, optional_modules=(), use_f8=False, *, at=None, host_trust_d
     coverage = json.loads((MODEL / "ama-template-coverage.json").read_text(encoding="utf-8"))
     canonical = json.loads((MODEL / "ama-milestones.json").read_text(encoding="utf-8"))
     rows = coverage["modules"]
-    allowed = {x["id"] for x in rows if x["requirement"] == "OPTIONAL"}
+    original_ids = [x.get("id") for x in rows if isinstance(x,dict)]
+    if len(original_ids)!=32 or len(set(original_ids))!=32 or set(original_ids)!=set(CONTROLS):
+        problems.append("MODULE_CONTROL:NONCANONICAL_MODULE_SET")
+    for row in rows:
+        if isinstance(row,dict) and row.get("id") in CONTROLS:
+            expected="CORE" if row["id"] in CANONICAL_CORE else "OPTIONAL"
+            if row.get("requirement")!=expected:
+                problems.append("MODULE_CONTROL:CANONICAL_CLASSIFICATION_DRIFT:"+row["id"])
+    allowed = {x["id"] for x in rows if x.get("id") in CONTROLS and x["id"] not in CANONICAL_CORE}
     requested = list(optional_modules)
     if len(requested) != len(set(requested)):
         problems.append("DUPLICATE_OPTIONAL_MODULE")
@@ -64,7 +72,7 @@ def assemble(bundle, optional_modules=(), use_f8=False, *, at=None, host_trust_d
     }
     implicitly_selected = {module for field, module in configured.items()
                            if bundle.get(field) and module in allowed}
-    selected = {x["id"] for x in rows if x["requirement"] == "CORE"}
+    selected = set(CANONICAL_CORE)
     selected.update(x for x in requested if x in allowed)
     selected.update(implicitly_selected)
     module_control_result = None
