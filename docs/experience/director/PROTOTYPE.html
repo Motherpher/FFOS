@@ -6,16 +6,16 @@
 <title>FFOS · Director Experience — Read-only prototype</title>
 <meta name="robots" content="noindex,nofollow">
 <style>
-:root{color-scheme:light;--bg:#f4f4f2;--surface:#fff;--ink:#172427;--muted:#516266;--line:#dce1df;--accent:#155b55;--focus:#bc6422;--soft:#ebf3f0}
+:root{color-scheme:light;--bg:#F8F7F5;--surface:#FFFFFF;--ink:#000000;--muted:#8E3B00;--line:#E5F4F1;--accent:#018C8B;--focus:#E36811;--soft:#E5F4F1}
 *{box-sizing:border-box}html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}
 .skip{position:absolute;left:-9999px;top:0;padding:12px;background:white}.skip:focus{left:10px;z-index:10}
-header{background:#152c2c;color:white;padding:25px max(22px,calc((100vw - 1200px)/2))}
-.eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#b8d5cd}
+header{background:#000000;color:white;padding:25px max(22px,calc((100vw - 1200px)/2))}
+.eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#E5F4F1}
 header h1{font-size:clamp(1.7rem,3.8vw,3rem);line-height:1.12;margin:9px 0}
-header p{max-width:760px;color:#e1e9e6}
+header p{max-width:760px;color:#F8F7F5}
 main{max-width:1200px;margin:0 auto;padding:24px 22px 72px}
-.notice{padding:14px 18px;background:#fff0dd;border-left:5px solid #ac5a20;font-size:.95rem;margin-bottom:24px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}button{font:inherit;border:1px solid #9faeaa;border-radius:10px;padding:10px 15px;cursor:pointer;background:white;color:var(--ink);font-weight:650}button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:white}
+.notice{padding:14px 18px;background:#F9E7D8;border-left:5px solid #8E3B00;font-size:.95rem;margin-bottom:24px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}button{font:inherit;border:1px solid #018C8B;border-radius:10px;padding:10px 15px;cursor:pointer;background:white;color:var(--ink);font-weight:650}button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 section[role="tabpanel"]{display:none}section[role="tabpanel"].active{display:block}
@@ -23,8 +23,8 @@ h2{font-size:1.7rem;line-height:1.2;margin:0 0 10px}.intro{max-width:770px;color
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
 .card h3{margin:0 0 10px}.card p{margin:5px 0 12px}.card .meta{font-size:.82rem;color:var(--muted)}
-.badge{font-size:.75rem;display:inline-block;background:var(--soft);border:1px solid #c9ded6;color:#184d45;padding:3px 8px;border-radius:100px;font-weight:700;letter-spacing:.015em}
-.badge.hold{background:#fff1df;border-color:#ecd0aa;color:#864514}.badge.none{background:#edf0f1;border-color:#cdd7db;color:#3b4e56}
+.badge{font-size:.75rem;display:inline-block;background:var(--soft);border:1px solid #E5F4F1;color:#018C8B;padding:3px 8px;border-radius:100px;font-weight:700;letter-spacing:.015em}
+.badge.hold{background:#F9E7D8;border-color:#F9E7D8;color:#8E3B00}.badge.none{background:#F8F7F5;border-color:#E5F4F1;color:#000000}
 .details{margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:12px;background:white}
 summary{font-weight:700;cursor:pointer}.small{font-size:.85rem;color:var(--muted)}
 footer{margin-top:32px;border-top:1px solid var(--line);padding-top:15px;font-size:.9rem;color:var(--muted)}
@@ -47,7 +47,7 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding-top:15px;font-si
 </nav>
 <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" class="active" tabindex="0"><h2>Understand the situation</h2><p class="intro">Start with the portfolio for work visibility. For actual decisions, open the owning issue and inspect its current evidence. The cards below are illustrative—not today's live workload.</p>
 <div class="grid">
-<article class="card"><span class="badge">Source work</span><h3>Director Experience</h3><p>One concrete example of active source-owned UX work with a defined mandate and work packages.</p><p><a href="https://github.com/Motherpher/FFOS/issues/139">Open FFOS issue #139</a></p><p class="meta">This prototype cannot know the issue's current outcome.</p></article>
+<article class="card"><span class="badge">Source work</span><h3>Director Experience</h3><p>One concrete example of active source-owned UX work with a defined mandate and work packages.</p><p><a href="https://github.com/Motherpher/FFOS/issues/139">Open FFOS issue 139</a></p><p class="meta">This prototype cannot know the issue's current outcome.</p></article>
 <article class="card"><span class="badge none">Planning projection</span><h3>Estate Portfolio</h3><p>Work visibility and planning, not the native ProjectHub app and not Director approval.</p><p><a href="https://github.com/orgs/Motherpher/projects/2">Open the Estate Portfolio</a></p><p class="meta">Requires appropriate GitHub permissions.</p></article>
 </div></section>
 <section id="panel-work" role="tabpanel" aria-labelledby="tab-work" tabindex="0"><h2>Find and continue work</h2><p class="intro">Choose the owning issue or work package. Check mandate and constraints first; implement on the authorised source path and attach verification evidence.</p>
