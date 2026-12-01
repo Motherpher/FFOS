@@ -13,12 +13,15 @@ from ama_requirement_evidence import load as requirement_evidence
 from ama_blueprint_semantics import audit as audit_semantics
 from ama_realm import check_realm
 from ama_fin02_semantic_modules import validate_module_contracts, CANONICAL_CORE, CONTROLS
+from ama_module_contracts import assess_contract_set
 
 ROOT = Path(__file__).resolve().parents[3]
 MODEL = ROOT / "packages" / "agent-model"
 
 
-def assemble(bundle, optional_modules=(), use_f8=False, *, at=None, host_trust_domain=None, attestor=None, module_configuration=None):
+def assemble(bundle, optional_modules=(), use_f8=False, *, at=None, host_trust_domain=None,
+             attestor=None, module_configuration=None, module_boundary_configuration=None,
+             optional_module_attestor=None):
     """Return a build blueprint and precise blocking obligations.
 
     Invalid bundles and unrecognized optional modules fail closed.
@@ -84,6 +87,34 @@ def assemble(bundle, optional_modules=(), use_f8=False, *, at=None, host_trust_d
                    if isinstance(x,dict) and x.get("enabled") is True}
         if enabled != selected:
             problems.append("MODULE_CONTROL:SELECTION_MISMATCH")
+    boundary_result = None
+    if module_boundary_configuration is not None:
+        boundary_result = assess_contract_set(coverage, module_boundary_configuration,
+                                             optional_attestor=optional_module_attestor)
+        problems.extend("MODULE_BOUNDARY:" + x for x in boundary_result["findings"])
+        actual = {r["id"] for r in boundary_result["modules"] if r["enabled"] is True}
+        if actual != selected:
+            problems.append("MODULE_BOUNDARY:SELECTION_MISMATCH")
+        if (not isinstance(module_boundary_configuration, dict) or
+                module_boundary_configuration.get("bundle_digest") != digest(bundle)):
+            problems.append("MODULE_BOUNDARY:BUNDLE_DIGEST_MISMATCH")
+        # A boundary configuration is a proposed assessment, not an attestation.
+        # Bind identity and authority ceilings to native source, not a detached
+        # synthetic declaration; native M1-M6 validators still run below.
+        if not problems:
+            payloads = {r["id"]: r["payload"] for r in module_boundary_configuration["modules"]
+                        if r["enabled"]}
+            agent = bundle["agent"]
+            identity = payloads["identity"]
+            if (identity["definition_id"] != agent["agentId"] or
+                    identity["definition_version"] != agent["agentVersion"]):
+                problems.append("MODULE_BOUNDARY:NATIVE_IDENTITY_MISMATCH")
+            if set(payloads["mandate"]["granted_scopes"]) != set(agent["mandate"]["scope"]):
+                problems.append("MODULE_BOUNDARY:NATIVE_MANDATE_MISMATCH")
+            cap = payloads["capability"]
+            if (cap["effect_ceiling"] != agent["effectCeiling"] or
+                    set(cap["registered_capabilities"]) != {x["capabilityId"] for x in bundle["capabilities"]}):
+                problems.append("MODULE_BOUNDARY:NATIVE_CAPABILITY_MISMATCH")
     assessment = {
         "schema": "ama.m7.semantic-assessment/v1",
         "checks": {},
@@ -153,6 +184,7 @@ def assemble(bundle, optional_modules=(), use_f8=False, *, at=None, host_trust_d
                    "CONSTRUCTION_BLUEPRINT_CANDIDATE"),
         "semantic_assessment": assessment,
         "module_control_assessment": module_control_result,
+        "module_boundary_assessment": boundary_result,
         "assessment_inputs_required": assessment["assessment_inputs_required"],
         "validation_errors": sorted(set(problems)),
         "template_complete": False if obligations or problems or assessment["assessment_inputs_required"] else stage_report["template_complete"],
@@ -175,13 +207,17 @@ if __name__ == "__main__":
     cli.add_argument("--output", type=Path)
     cli.add_argument("--module-configuration", type=Path,
                      help="32-module semantic control JSON; checks only, no agent construction")
+    cli.add_argument("--module-boundary-config", type=Path,
+                     help="Typed 32-module boundary configuration pinned to this bundle; optional admission requires injected host attestor")
     opts = cli.parse_args()
     obj = json.loads(opts.bundle.read_text(encoding="utf-8"))
     module_config = (json.loads(opts.module_configuration.read_text(encoding="utf-8"))
                      if opts.module_configuration else None)
     blueprint = assemble(obj, opts.optional, opts.f8_cdx,
                          at=opts.at, host_trust_domain=opts.host_trust_domain,
-                         module_configuration=module_config)
+                         module_configuration=module_config,
+                         module_boundary_configuration=(json.loads(opts.module_boundary_config.read_text(encoding="utf-8"))
+                                                        if opts.module_boundary_config else None))
     text = json.dumps(blueprint, ensure_ascii=False, indent=2) + "\n"
     if opts.output:
         opts.output.parent.mkdir(parents=True, exist_ok=True)
