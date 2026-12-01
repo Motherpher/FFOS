@@ -15,7 +15,7 @@ on:
       - "docs/architecture/AMA.md"
       - ".github/workflows/ama-conformance.yml"
   push:
-    branches: [main]
+    branches: [main, feat/ama-v02-canonical-reconcile-20261030]
     paths:
       - "agent-stable/ama/**"
       - "packages/agent-model/**"
