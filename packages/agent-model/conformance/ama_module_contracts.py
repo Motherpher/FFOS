@@ -391,7 +391,13 @@ def review_contract_change(inventory, before, after):
              "approval_verified": False}
             for row in config["modules"]]}
     try:
-        report = assess_transition(inventory, migration_config(before), migration_config(after))
+        import copy
+        expanded = copy.deepcopy(inventory)
+        specs = load_specs()
+        for row in expanded["modules"]:
+            row["remaining_host_obligations"] = sorted(set(row.get("remaining_host_obligations", [])) |
+                                                       set(specs[row["id"]]["host_dependencies"]))
+        report = assess_transition(expanded, migration_config(before), migration_config(after))
     except (KeyError, TypeError, ValueError, AttributeError):
         return {"status": "HOLD", "errors": ["INVALID_MIGRATION_CONFIGURATION"], "changes": [],
                 "migration_executed": False, "activation_authorized": False}
