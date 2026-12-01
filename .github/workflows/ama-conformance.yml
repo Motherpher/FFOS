@@ -46,6 +46,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          # PR checks must verify immutable PR HEAD rather than a synthetic merge commit.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Record exact source and runner toolchains
+        run: |
+          git rev-parse HEAD
+          python --version
+          git status --porcelain
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
