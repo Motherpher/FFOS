@@ -1,0 +1,67 @@
+{
+  "schema": "ffos.flow-tags/v1",
+  "status": "NAMING_CONVENTION_ONLY",
+  "effective_date": "2026-12-01",
+  "owner": "Motherpher/FFOS",
+  "authority": "Director-defined naming convention",
+  "family": "XXX-Flow",
+  "pattern_description": "XXX represents the ordered codes of applications actually used, not a literal tag or fixed three-character length. Append the case-sensitive suffix -Flow.",
+  "application_codes": [
+    {
+      "code": "B",
+      "application": "Bruno"
+    },
+    {
+      "code": "R",
+      "application": "R"
+    },
+    {
+      "code": "Q",
+      "application": "QGIS"
+    },
+    {
+      "code": "G",
+      "application": "GAMA"
+    }
+  ],
+  "registered_flows": [
+    {
+      "workflow_tag": "BRQG-Flow",
+      "ordered_applications": [
+        "Bruno",
+        "R",
+        "QGIS",
+        "GAMA"
+      ],
+      "ordered_codes": [
+        "B",
+        "R",
+        "Q",
+        "G"
+      ],
+      "scope": "Full four-application analytical workflow",
+      "participants": [
+        {
+          "repository": "Motherpher/FFOS",
+          "role": "Orchestration and Bruno acquisition definitions"
+        },
+        {
+          "repository": "Motherpher/FF-Spatial",
+          "role": "QGIS/spatial processing and handoff"
+        },
+        {
+          "repository": "Hybrismannen/Gama",
+          "role": "GAMA simulation and statistical integration"
+        }
+      ],
+      "runtime_status": "NOT_CERTIFIED_BY_THIS_REGISTRATION"
+    }
+  ],
+  "rules": [
+    "Use BRQG-Flow for the full Bruno -> R -> QGIS -> GAMA workflow. Distinguish planned composition from actual tool execution; a substitute engine is not proof of execution of the named application.",
+    "When composition or order changes, derive a different prefix using registered unambiguous application codes. Additional codes or ambiguous combinations require explicit Director registration; do not silently redefine existing codes.",
+    "Use workflow_tag in new applicable work records, manifests, handoff and evidence metadata; human-readable records may use the exact tag BRQG-Flow. Preserve historical tags, run IDs and provenance when a flow changes.",
+    "A tag is descriptive workflow metadata, not a Git release tag, agent identity, capability grant, publication approval, dispatch permission or runtime certification. Existing domain authority, CDX controls and release holds remain unchanged.",
+    "Do not include credentials, raw restricted data or private project-specific information in public tag metadata. No historical migration or automatic execution is implied."
+  ]
+}
