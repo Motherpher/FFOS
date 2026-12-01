@@ -280,6 +280,29 @@ class BlueprintTests(unittest.TestCase):
         self.assertIn("UNKNOWN_OR_NON_OPTIONAL_MODULE:imaginary-module",
                       b["validation_errors"])
 
+    def test_forged_inventory_cannot_disable_core_in_blueprint(self):
+        import json
+        import tempfile
+        import shutil
+        from unittest.mock import patch
+        from ama_blueprint import ROOT
+        with tempfile.TemporaryDirectory() as folder:
+            temp=Path(folder)
+            model=ROOT/"packages/agent-model"
+            inventory=json.loads((model/"ama-template-coverage.json").read_text())
+            next(x for x in inventory["modules"] if x["id"]=="capability")["requirement"]="OPTIONAL"
+            (temp/"ama-template-coverage.json").write_text(json.dumps(inventory))
+            shutil.copyfile(model/"ama-milestones.json",temp/"ama-milestones.json")
+            with patch("ama_blueprint.MODEL",temp):
+                result=assemble(fixture())
+        self.assertEqual(result["status"],"INVALID_SOURCE")
+        self.assertIn("MODULE_CONTROL:CANONICAL_CLASSIFICATION_DRIFT:capability",
+                      result["validation_errors"])
+        self.assertIn("capability",result["stages"]["M1"]["modules"])
+        self.assertNotIn("capability",result["selected_optional_modules"])
+        self.assertFalse(result["template_complete"])
+        self.assertFalse(result["agent_activated"])
+
     def test_core_module_cannot_be_optional(self):
         b = assemble(fixture(), optional_modules=["capability"])
         self.assertEqual(b["status"], "INVALID_SOURCE")
