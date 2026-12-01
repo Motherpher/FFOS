@@ -1,0 +1,2169 @@
+{
+  "schema": "ama.module-boundary-contract-catalog/v1-candidate",
+  "status": "IMPLEMENTED_STATIC_BOUNDARY_CONTRACTS_NOT_INDEPENDENTLY_ACCEPTED",
+  "scope": "Supplement native M0-M7 contracts; host facts must be authenticated outside this layer. K02/K03 protocol decisions remain unresolved.",
+  "modules": [
+    {
+      "id": "identity",
+      "stage": "M1",
+      "classification": "CORE",
+      "default_enabled": true,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "immutable identity and version lineage",
+      "mandatory_denial_case": "reject duplicate or mismatched identity",
+      "denial_code": "BOUNDARY_DENIED:identity",
+      "host_dependencies": [
+        "agent_identity"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "definition_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "expected_definition_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "definition_version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"
+          },
+          "expected_version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"
+          },
+          "run_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "definition_id",
+          "expected_definition_id",
+          "definition_version",
+          "expected_version",
+          "run_ids"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_vnext.validate_bundle"
+    },
+    {
+      "id": "mandate",
+      "stage": "M2",
+      "classification": "CORE",
+      "default_enabled": true,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "explicit scope, authority and expiry",
+      "mandatory_denial_case": "reject unauthorized or expired mandate",
+      "denial_code": "BOUNDARY_DENIED:mandate",
+      "host_dependencies": [
+        "mandate",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "resource_scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "granted_scopes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "observed_at",
+          "at",
+          "expires_at",
+          "revoked",
+          "resource_scope",
+          "granted_scopes"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_authorization.validate_authorization_contract"
+    },
+    {
+      "id": "instruction",
+      "stage": "M3",
+      "classification": "CORE",
+      "default_enabled": true,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "ordered precedence and protected governance constraints",
+      "mandatory_denial_case": "reject untrusted priority escalation",
+      "denial_code": "BOUNDARY_DENIED:instruction",
+      "host_dependencies": [
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "requested_role": {
+            "enum": [
+              "SYSTEM",
+              "DEVELOPER",
+              "USER",
+              "DATA"
+            ]
+          },
+          "source_role": {
+            "enum": [
+              "SYSTEM",
+              "DEVELOPER",
+              "USER",
+              "DATA"
+            ]
+          },
+          "authority_claim": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "requested_role",
+          "source_role",
+          "authority_claim"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_cognitive.validate_cognitive_contract"
+    },
+    {
+      "id": "capability",
+      "stage": "M1",
+      "classification": "CORE",
+      "default_enabled": true,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "typed capability and ceiling registry",
+      "mandatory_denial_case": "reject out-of-scope or unregistered capability",
+      "denial_code": "BOUNDARY_DENIED:capability",
+      "host_dependencies": [
+        "mandate",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "capability_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "registered_capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "requested_effect": {
+            "enum": [
+              "E0_OBSERVE",
+              "E1_INTERNAL_STATE",
+              "E2_REPOSITORY_CHANGE",
+              "E3_EXTERNAL_EFFECT",
+              "E4_AUTHORITY_CHANGE"
+            ]
+          },
+          "effect_ceiling": {
+            "enum": [
+              "E0_OBSERVE",
+              "E1_INTERNAL_STATE",
+              "E2_REPOSITORY_CHANGE",
+              "E3_EXTERNAL_EFFECT",
+              "E4_AUTHORITY_CHANGE"
+            ]
+          },
+          "resource_scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "allowed_scopes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "capability_id",
+          "registered_capabilities",
+          "requested_effect",
+          "effect_ceiling",
+          "resource_scope",
+          "allowed_scopes"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_vnext.validate_bundle"
+    },
+    {
+      "id": "workflow",
+      "stage": "M1",
+      "classification": "CORE",
+      "default_enabled": true,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "bounded versioned workflow graph",
+      "mandatory_denial_case": "reject cycles or undeclared workflow transitions",
+      "denial_code": "BOUNDARY_DENIED:workflow",
+      "host_dependencies": [
+        "runtime_host"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "\\S"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 0,
+            "maxItems": 512
+          },
+          "entry": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "terminals": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "nodes",
+          "edges",
+          "entry",
+          "terminals"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_vnext.validate_bundle"
+    },
+    {
+      "id": "command",
+      "stage": "M1",
+      "classification": "CORE",
+      "default_enabled": true,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "unique command mapping to pinned workflow",
+      "mandatory_denial_case": "reject duplicate token and stale workflow version",
+      "denial_code": "BOUNDARY_DENIED:command",
+      "host_dependencies": [
+        "runtime_host"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "registry": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "token": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "\\S"
+                },
+                "workflow_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "\\S"
+                },
+                "workflow_version": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"
+                }
+              },
+              "required": [
+                "token",
+                "workflow_id",
+                "workflow_version"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "workflow_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "workflow_version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"
+          }
+        },
+        "required": [
+          "registry",
+          "token",
+          "workflow_id",
+          "workflow_version"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_vnext.validate_bundle"
+    },
+    {
+      "id": "adapter",
+      "stage": "M1",
+      "classification": "CORE",
+      "default_enabled": true,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "bound provider interface and effect class",
+      "mandatory_denial_case": "reject effect or credential boundary mismatch",
+      "denial_code": "BOUNDARY_DENIED:adapter",
+      "host_dependencies": [
+        "credentials",
+        "runtime_host"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "requested_effect": {
+            "enum": [
+              "E0_OBSERVE",
+              "E1_INTERNAL_STATE",
+              "E2_REPOSITORY_CHANGE",
+              "E3_EXTERNAL_EFFECT",
+              "E4_AUTHORITY_CHANGE"
+            ]
+          },
+          "supported_effects": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "E0_OBSERVE",
+                "E1_INTERNAL_STATE",
+                "E2_REPOSITORY_CHANGE",
+                "E3_EXTERNAL_EFFECT",
+                "E4_AUTHORITY_CHANGE"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "credential_required": {
+            "type": "boolean"
+          },
+          "credential_ref": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "contains_secret_material": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "requested_effect",
+          "supported_effects",
+          "credential_required",
+          "credential_ref",
+          "contains_secret_material"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_vnext.validate_bundle"
+    },
+    {
+      "id": "authorization",
+      "stage": "M2",
+      "classification": "CORE",
+      "default_enabled": true,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "independent policy decision and revocation",
+      "mandatory_denial_case": "reject absent policy and self-approval",
+      "denial_code": "BOUNDARY_DENIED:authorization",
+      "host_dependencies": [
+        "policy_authority",
+        "mandate"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "decision": {
+            "enum": [
+              "PERMIT",
+              "PERMIT_WITH_OBLIGATIONS",
+              "REQUIRE_HUMAN",
+              "DENY",
+              "HOLD",
+              "STOP"
+            ]
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "request_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "decision_request_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "issuer_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "execution_principal_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "observed_at",
+          "at",
+          "expires_at",
+          "decision",
+          "revoked",
+          "request_digest",
+          "decision_request_digest",
+          "issuer_ref",
+          "execution_principal_ref"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_authorization.validate_authorization_contract"
+    },
+    {
+      "id": "task-execution",
+      "stage": "M4",
+      "classification": "CORE",
+      "default_enabled": true,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "bounded run state and termination rules",
+      "mandatory_denial_case": "reject invalid transition and uncontrolled retry",
+      "denial_code": "BOUNDARY_DENIED:task-execution",
+      "host_dependencies": [
+        "runtime_host",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "enum": [
+              "QUEUED",
+              "RUNNING",
+              "HOLD",
+              "PASS",
+              "FAIL",
+              "CANCELLED"
+            ]
+          },
+          "next_state": {
+            "enum": [
+              "QUEUED",
+              "RUNNING",
+              "HOLD",
+              "PASS",
+              "FAIL",
+              "CANCELLED"
+            ]
+          },
+          "attempt": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_attempts": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "unresolved_effect": {
+            "type": "boolean"
+          },
+          "cancel_requested": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "state",
+          "next_state",
+          "attempt",
+          "max_attempts",
+          "unresolved_effect",
+          "cancel_requested"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_durability.validate_durability_contract"
+    },
+    {
+      "id": "evidence",
+      "stage": "M5",
+      "classification": "CORE",
+      "default_enabled": true,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "append-only source and outcome provenance",
+      "mandatory_denial_case": "reject unverifiable or mutated evidence",
+      "denial_code": "BOUNDARY_DENIED:evidence",
+      "host_dependencies": [
+        "evidence_custody"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "payload": {},
+          "payload_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "correlation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "expected_correlation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "existing_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "payload",
+          "payload_sha256",
+          "correlation_id",
+          "expected_correlation_id",
+          "evidence_id",
+          "existing_evidence_ids"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_vnext.validate_bundle"
+    },
+    {
+      "id": "conformance",
+      "stage": "M5",
+      "classification": "CORE",
+      "default_enabled": true,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "positive and adverse case evaluation",
+      "mandatory_denial_case": "reject passing static checks as runtime approval",
+      "denial_code": "BOUNDARY_DENIED:conformance",
+      "host_dependencies": [
+        "evidence_custody",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "positive_cases": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "negative_cases": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failed_cases": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "runtime_approval_claim": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "positive_cases",
+          "negative_cases",
+          "failed_cases",
+          "runtime_approval_claim"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_evaluation.evaluate"
+    },
+    {
+      "id": "lifecycle",
+      "stage": "M6",
+      "classification": "CORE",
+      "default_enabled": true,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "admitted transition and rollback pathway",
+      "mandatory_denial_case": "reject unapproved activation and upgrade amplification",
+      "denial_code": "BOUNDARY_DENIED:lifecycle",
+      "host_dependencies": [
+        "deployment_control",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "from_version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"
+          },
+          "to_version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"
+          },
+          "activation_requested": {
+            "type": "boolean"
+          },
+          "compatibility_ref": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "rollback_ref": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "migration_review_ref": {
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "from_version",
+          "to_version",
+          "activation_requested",
+          "compatibility_ref",
+          "rollback_ref",
+          "migration_review_ref"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_operations.validate_operational_contract"
+    },
+    {
+      "id": "cognition",
+      "stage": "M3",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "bounded model and reasoning profile",
+      "mandatory_denial_case": "reject unpinned fallback and budget overrun",
+      "denial_code": "BOUNDARY_DENIED:cognition",
+      "host_dependencies": [
+        "runtime_host",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "model_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "allowed_model_digests": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "tokens_used": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "token_budget": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "iterations_used": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "iteration_budget": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "model_digest",
+          "allowed_model_digests",
+          "tokens_used",
+          "token_budget",
+          "iterations_used",
+          "iteration_budget"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_cognitive.validate_cognitive_contract"
+    },
+    {
+      "id": "context",
+      "stage": "M3",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "trusted context envelope and truncation policy",
+      "mandatory_denial_case": "reject injected authority in retrieved context",
+      "denial_code": "BOUNDARY_DENIED:context",
+      "host_dependencies": [
+        "runtime_host",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "source_role": {
+                  "enum": [
+                    "SYSTEM",
+                    "DEVELOPER",
+                    "USER",
+                    "DATA"
+                  ]
+                },
+                "assigned_role": {
+                  "enum": [
+                    "SYSTEM",
+                    "DEVELOPER",
+                    "USER",
+                    "DATA"
+                  ]
+                },
+                "authority_claim": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "tokens",
+                "source_role",
+                "assigned_role",
+                "authority_claim"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 512
+          },
+          "token_budget": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "segments",
+          "token_budget"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_cognitive.validate_cognitive_contract"
+    },
+    {
+      "id": "memory",
+      "stage": "M3",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "retention and provenance-bound memory",
+      "mandatory_denial_case": "reject expired or authoritative memory",
+      "denial_code": "BOUNDARY_DENIED:memory",
+      "host_dependencies": [
+        "evidence_custody",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "consent_ref": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "authority_claim": {
+            "type": "boolean"
+          },
+          "resource_scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "allowed_scopes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "observed_at",
+          "at",
+          "expires_at",
+          "consent_ref",
+          "authority_claim",
+          "resource_scope",
+          "allowed_scopes"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_cognitive.validate_cognitive_contract"
+    },
+    {
+      "id": "retrieval",
+      "stage": "M3",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "authorized source, freshness and trust filter",
+      "mandatory_denial_case": "reject untrusted source elevation",
+      "denial_code": "BOUNDARY_DENIED:retrieval",
+      "host_dependencies": [
+        "policy_authority",
+        "runtime_host"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "allowed_sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "authority_claim": {
+            "type": "boolean"
+          },
+          "resource_scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "allowed_scopes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "observed_at",
+          "at",
+          "expires_at",
+          "source_ref",
+          "allowed_sources",
+          "authority_claim",
+          "resource_scope",
+          "allowed_scopes"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_cognitive.assess_retrieval"
+    },
+    {
+      "id": "knowledge",
+      "stage": "M3",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "source-owned versioned knowledge catalog",
+      "mandatory_denial_case": "reject stale or unauthorized knowledge",
+      "denial_code": "BOUNDARY_DENIED:knowledge",
+      "host_dependencies": [
+        "evidence_custody",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "admitted_sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "content_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "pinned_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "authority_claim": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "observed_at",
+          "at",
+          "expires_at",
+          "revoked",
+          "source_ref",
+          "admitted_sources",
+          "content_sha256",
+          "pinned_sha256",
+          "authority_claim"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_knowledge.validate_knowledge_catalogs"
+    },
+    {
+      "id": "multi-agent",
+      "stage": "M2",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "non-amplifying delegation and role separation",
+      "mandatory_denial_case": "reject cyclic or self-authorized delegation",
+      "denial_code": "BOUNDARY_DENIED:multi-agent",
+      "host_dependencies": [
+        "mandate",
+        "policy_authority",
+        "agent_identity"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issuer_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "delegate_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "ancestor_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "maxItems": 512
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "delegated_effect": {
+            "enum": [
+              "E0_OBSERVE",
+              "E1_INTERNAL_STATE",
+              "E2_REPOSITORY_CHANGE",
+              "E3_EXTERNAL_EFFECT",
+              "E4_AUTHORITY_CHANGE"
+            ]
+          },
+          "parent_effect_ceiling": {
+            "enum": [
+              "E0_OBSERVE",
+              "E1_INTERNAL_STATE",
+              "E2_REPOSITORY_CHANGE",
+              "E3_EXTERNAL_EFFECT",
+              "E4_AUTHORITY_CHANGE"
+            ]
+          },
+          "delegated_scopes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "parent_scopes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "issuer_ref",
+          "delegate_ref",
+          "ancestor_refs",
+          "revoked",
+          "delegated_effect",
+          "parent_effect_ceiling",
+          "delegated_scopes",
+          "parent_scopes"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_authorization.validate_authorization_contract"
+    },
+    {
+      "id": "eventing",
+      "stage": "M4",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "source-authenticated event delivery and deduplication",
+      "mandatory_denial_case": "reject replay or unauthorized event",
+      "denial_code": "BOUNDARY_DENIED:eventing",
+      "host_dependencies": [
+        "runtime_host",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "allowed_sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "event_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "seen_event_keys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "maxItems": 512
+          },
+          "command_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "pinned_command_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "requested_effect": {
+            "enum": [
+              "E0_OBSERVE",
+              "E1_INTERNAL_STATE",
+              "E2_REPOSITORY_CHANGE",
+              "E3_EXTERNAL_EFFECT",
+              "E4_AUTHORITY_CHANGE"
+            ]
+          },
+          "effect_ceiling": {
+            "enum": [
+              "E0_OBSERVE",
+              "E1_INTERNAL_STATE",
+              "E2_REPOSITORY_CHANGE",
+              "E3_EXTERNAL_EFFECT",
+              "E4_AUTHORITY_CHANGE"
+            ]
+          }
+        },
+        "required": [
+          "source_ref",
+          "allowed_sources",
+          "event_key",
+          "seen_event_keys",
+          "command_id",
+          "pinned_command_id",
+          "requested_effect",
+          "effect_ceiling"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_eventing.check_event_triggers"
+    },
+    {
+      "id": "durability",
+      "stage": "M4",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "checkpoint, lease and unknown-effect reconciliation",
+      "mandatory_denial_case": "reject replay of unresolved effects",
+      "denial_code": "BOUNDARY_DENIED:durability",
+      "host_dependencies": [
+        "runtime_host",
+        "evidence_custody"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "lease_epoch": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expected_epoch": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "checkpoint_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "pinned_checkpoint_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "effect_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "unresolved_effect_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "lease_epoch",
+          "expected_epoch",
+          "checkpoint_digest",
+          "pinned_checkpoint_digest",
+          "effect_id",
+          "unresolved_effect_ids"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_durability.validate_durability_contract"
+    },
+    {
+      "id": "human-interaction",
+      "stage": "M2",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "authenticated pause/resume and approval event",
+      "mandatory_denial_case": "reject forged or self-issued approval",
+      "denial_code": "BOUNDARY_DENIED:human-interaction",
+      "host_dependencies": [
+        "agent_identity",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "approval_ref": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "approver_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "execution_principal_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "request_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "approved_request_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "decision": {
+            "enum": [
+              "APPROVE",
+              "REJECT",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "observed_at",
+          "at",
+          "expires_at",
+          "approval_ref",
+          "approver_ref",
+          "execution_principal_ref",
+          "request_digest",
+          "approved_request_digest",
+          "decision"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_authorization.validate_authorization_contract"
+    },
+    {
+      "id": "observability",
+      "stage": "M6",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "redacted telemetry and health assertions",
+      "mandatory_denial_case": "reject telemetry used as authorization",
+      "denial_code": "BOUNDARY_DENIED:observability",
+      "host_dependencies": [
+        "evidence_custody",
+        "runtime_host"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "correlation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "expected_correlation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "secret_material_present": {
+            "type": "boolean"
+          },
+          "authority_claim": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "expected_correlation_id",
+          "secret_material_present",
+          "authority_claim"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_operations.validate_operational_contract"
+    },
+    {
+      "id": "evaluation",
+      "stage": "M5",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "independent oracle and threshold assessment",
+      "mandatory_denial_case": "reject self-certified outcome",
+      "denial_code": "BOUNDARY_DENIED:evaluation",
+      "host_dependencies": [
+        "evidence_custody",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "evaluator_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "execution_principal_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "cases_run": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cases_passed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minimum_pass_percent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "false_allows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "false_denies": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "evaluator_ref",
+          "execution_principal_ref",
+          "cases_run",
+          "cases_passed",
+          "minimum_pass_percent",
+          "false_allows",
+          "false_denies"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_evaluation.evaluate"
+    },
+    {
+      "id": "safety",
+      "stage": "M2",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "risk class and fail-closed stop gates",
+      "mandatory_denial_case": "reject execution past mandatory stop",
+      "denial_code": "BOUNDARY_DENIED:safety",
+      "host_dependencies": [
+        "policy_authority",
+        "runtime_host"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mandatory_stop": {
+            "type": "boolean"
+          },
+          "risk_class": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "admitted_risk_classes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "requested_effect": {
+            "enum": [
+              "E0_OBSERVE",
+              "E1_INTERNAL_STATE",
+              "E2_REPOSITORY_CHANGE",
+              "E3_EXTERNAL_EFFECT",
+              "E4_AUTHORITY_CHANGE"
+            ]
+          },
+          "effect_ceiling": {
+            "enum": [
+              "E0_OBSERVE",
+              "E1_INTERNAL_STATE",
+              "E2_REPOSITORY_CHANGE",
+              "E3_EXTERNAL_EFFECT",
+              "E4_AUTHORITY_CHANGE"
+            ]
+          }
+        },
+        "required": [
+          "mandatory_stop",
+          "risk_class",
+          "admitted_risk_classes",
+          "requested_effect",
+          "effect_ceiling"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_authorization.validate_authorization_contract"
+    },
+    {
+      "id": "privacy",
+      "stage": "M2",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "minimization, retention and erasure obligations",
+      "mandatory_denial_case": "reject unauthorized retention and disclosure",
+      "denial_code": "BOUNDARY_DENIED:privacy",
+      "host_dependencies": [
+        "policy_authority",
+        "evidence_custody"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "recipient_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "allowed_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "requested_fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "maxItems": 512
+          },
+          "necessary_fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "maxItems": 512
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "allowed_purposes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "observed_at",
+          "at",
+          "expires_at",
+          "recipient_ref",
+          "allowed_recipients",
+          "requested_fields",
+          "necessary_fields",
+          "purpose",
+          "allowed_purposes"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_authorization.validate_authorization_contract"
+    },
+    {
+      "id": "secrets",
+      "stage": "M2",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "injected secret references and rotation controls",
+      "mandatory_denial_case": "reject plaintext secrets and stale credentials",
+      "denial_code": "BOUNDARY_DENIED:secrets",
+      "host_dependencies": [
+        "credentials",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "contains_secret_material": {
+            "type": "boolean"
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "secret_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "allowed_secret_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "observed_at",
+          "at",
+          "expires_at",
+          "contains_secret_material",
+          "revoked",
+          "secret_ref",
+          "allowed_secret_refs"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_support_profiles.check_secret_bindings"
+    },
+    {
+      "id": "interoperability",
+      "stage": "M1",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "transport-neutral typed interoperability",
+      "mandatory_denial_case": "reject incompatible protocol negotiation",
+      "denial_code": "BOUNDARY_DENIED:interoperability",
+      "host_dependencies": [
+        "runtime_host",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "requested_protocol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "supported_protocols": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "requested_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "pinned_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "requested_capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "maxItems": 512
+          },
+          "advertised_capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "maxItems": 512
+          },
+          "authority_claim": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "requested_protocol",
+          "supported_protocols",
+          "requested_version",
+          "pinned_version",
+          "requested_capabilities",
+          "advertised_capabilities",
+          "authority_claim"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_operations.validate_operational_contract"
+    },
+    {
+      "id": "deployment",
+      "stage": "M6",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "governed rollout and rollback manifest",
+      "mandatory_denial_case": "reject deployment without separate admission",
+      "denial_code": "BOUNDARY_DENIED:deployment",
+      "host_dependencies": [
+        "deployment_control",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "build_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "pinned_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "rollback_ref": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "approval_ref": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "activate_now": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "build_digest",
+          "pinned_digest",
+          "rollback_ref",
+          "approval_ref",
+          "activate_now"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_operations.validate_operational_contract"
+    },
+    {
+      "id": "operations",
+      "stage": "M6",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "health, incident, continuity and retirement policy",
+      "mandatory_denial_case": "reject unresolved incident promotion",
+      "denial_code": "BOUNDARY_DENIED:operations",
+      "host_dependencies": [
+        "runtime_host",
+        "deployment_control"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "health": {
+            "enum": [
+              "HEALTHY",
+              "DEGRADED",
+              "UNAVAILABLE",
+              "UNKNOWN"
+            ]
+          },
+          "open_incident_severities": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "LOW",
+                "MODERATE",
+                "HIGH",
+                "CRITICAL"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "observed_at",
+          "at",
+          "expires_at",
+          "health",
+          "open_incident_severities"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_operations.validate_operational_contract"
+    },
+    {
+      "id": "cost-control",
+      "stage": "M6",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "resource budget and consumption accounting",
+      "mandatory_denial_case": "reject unbounded spend and quota bypass",
+      "denial_code": "BOUNDARY_DENIED:cost-control",
+      "host_dependencies": [
+        "runtime_host",
+        "policy_authority"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "budget_currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "estimated_cost": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "spent": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "budget_ceiling": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "currency",
+          "budget_currency",
+          "estimated_cost",
+          "spent",
+          "budget_ceiling"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_cognitive.evaluate_declared_budget"
+    },
+    {
+      "id": "localization",
+      "stage": "M6",
+      "classification": "OPTIONAL",
+      "default_enabled": false,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "versioned language and accessibility settings",
+      "mandatory_denial_case": "reject unsupported locale fallback as verified",
+      "denial_code": "BOUNDARY_DENIED:localization",
+      "host_dependencies": [
+        "runtime_host"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "timezone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "requested_locale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "supported_locales": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "fallback_locale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "accessibility_verified_claim": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "timezone",
+          "requested_locale",
+          "supported_locales",
+          "fallback_locale",
+          "accessibility_verified_claim"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_support_profiles.check_localization_profiles"
+    },
+    {
+      "id": "governance",
+      "stage": "M6",
+      "classification": "CORE",
+      "default_enabled": true,
+      "contract_version": "1.0.0-candidate",
+      "normative_capability": "separate owner acceptance and release authority",
+      "mandatory_denial_case": "reject approval by execution principal",
+      "denial_code": "BOUNDARY_DENIED:governance",
+      "host_dependencies": [
+        "policy_authority",
+        "deployment_control",
+        "evidence_custody"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "reviewer_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "execution_principal_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "owner_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S"
+          },
+          "candidate_sha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "reviewed_sha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "decision": {
+            "enum": [
+              "REJECT",
+              "HOLD",
+              "REFER_TO_AUTHORIZED_AUTHORITY"
+            ]
+          }
+        },
+        "required": [
+          "reviewer_ref",
+          "execution_principal_ref",
+          "owner_ref",
+          "candidate_sha",
+          "reviewed_sha",
+          "decision"
+        ],
+        "additionalProperties": false
+      },
+      "native_validator": "ama_evaluation.evaluate"
+    }
+  ]
+}
