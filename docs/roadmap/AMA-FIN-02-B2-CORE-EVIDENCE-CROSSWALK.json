@@ -1,0 +1,153 @@
+{
+  "schema": "ama.fin02.core-evidence-crosswalk/v1",
+  "scope": "AMA_V1_ROUTE_B_13_CORE",
+  "authority": "NON_AUTHORIZING_STATIC_SOURCE_MAPPING",
+  "source_implementation_status": "PARTIAL_EXISTING_CONTRACTS",
+  "independently_accepted_core_modules": 0,
+  "run_id_reference": 46554642376,
+  "modules": [
+    {
+      "id": "identity",
+      "stage": "M1",
+      "source": "packages/agent-model/conformance/ama_vnext.py",
+      "entrypoint": "validate_bundle",
+      "test_file": "packages/agent-model/conformance/tests/test_m1_contracts.py",
+      "positive_test": "test_synthetic_minimal_bundle_passes",
+      "negative_test": "test_cross_agent_owner_denied",
+      "evidence_status": "SOURCE_AND_TEST_MAPPING_ONLY_NOT_INDEPENDENT_ACCEPTANCE",
+      "host_attestation": "NOT_ATTESTED"
+    },
+    {
+      "id": "mandate",
+      "stage": "M2",
+      "source": "packages/agent-model/conformance/ama_authorization.py",
+      "entrypoint": "validate_authorization_contract",
+      "test_file": "packages/agent-model/conformance/tests/test_m2_authorization.py",
+      "positive_test": "test_valid_e0_is_only_precheck_not_permission",
+      "negative_test": "test_mandate_revoked",
+      "evidence_status": "SOURCE_AND_TEST_MAPPING_ONLY_NOT_INDEPENDENT_ACCEPTANCE",
+      "host_attestation": "NOT_ATTESTED"
+    },
+    {
+      "id": "instruction",
+      "stage": "M3",
+      "source": "packages/agent-model/conformance/ama_blueprint_semantics.py",
+      "entrypoint": "audit",
+      "test_file": "packages/agent-model/conformance/tests/test_m3_cognitive.py",
+      "positive_test": "test_minimal_agent_needs_no_reasoning_or_memory",
+      "negative_test": "test_instruction_role_cannot_assume_system_priority",
+      "evidence_status": "SOURCE_AND_TEST_MAPPING_ONLY_NOT_INDEPENDENT_ACCEPTANCE",
+      "host_attestation": "NOT_ATTESTED"
+    },
+    {
+      "id": "capability",
+      "stage": "M1",
+      "source": "packages/agent-model/conformance/ama_vnext.py",
+      "entrypoint": "validate_bundle",
+      "test_file": "packages/agent-model/conformance/tests/test_m1_contracts.py",
+      "positive_test": "test_synthetic_minimal_bundle_passes",
+      "negative_test": "test_capability_higher_effect_denied",
+      "evidence_status": "SOURCE_AND_TEST_MAPPING_ONLY_NOT_INDEPENDENT_ACCEPTANCE",
+      "host_attestation": "NOT_ATTESTED"
+    },
+    {
+      "id": "workflow",
+      "stage": "M1",
+      "source": "packages/agent-model/conformance/ama_vnext.py",
+      "entrypoint": "validate_bundle",
+      "test_file": "packages/agent-model/conformance/tests/test_m1_contracts.py",
+      "positive_test": "test_synthetic_minimal_bundle_passes",
+      "negative_test": "test_workflow_cycle_denied",
+      "evidence_status": "SOURCE_AND_TEST_MAPPING_ONLY_NOT_INDEPENDENT_ACCEPTANCE",
+      "host_attestation": "NOT_ATTESTED"
+    },
+    {
+      "id": "command",
+      "stage": "M1",
+      "source": "packages/agent-model/conformance/ama_vnext.py",
+      "entrypoint": "validate_bundle",
+      "test_file": "packages/agent-model/conformance/tests/test_m1_contracts.py",
+      "positive_test": "test_synthetic_minimal_bundle_passes",
+      "negative_test": "test_duplicate_command_tokens_denied",
+      "evidence_status": "SOURCE_AND_TEST_MAPPING_ONLY_NOT_INDEPENDENT_ACCEPTANCE",
+      "host_attestation": "NOT_ATTESTED"
+    },
+    {
+      "id": "adapter",
+      "stage": "M1",
+      "source": "packages/agent-model/conformance/ama_vnext.py",
+      "entrypoint": "validate_bundle",
+      "test_file": "packages/agent-model/conformance/tests/test_m1_contracts.py",
+      "positive_test": "test_synthetic_minimal_bundle_passes",
+      "negative_test": "test_adapter_effect_mismatch_denied",
+      "evidence_status": "SOURCE_AND_TEST_MAPPING_ONLY_NOT_INDEPENDENT_ACCEPTANCE",
+      "host_attestation": "NOT_ATTESTED"
+    },
+    {
+      "id": "authorization",
+      "stage": "M2",
+      "source": "packages/agent-model/conformance/ama_authorization.py",
+      "entrypoint": "validate_authorization_contract",
+      "test_file": "packages/agent-model/conformance/tests/test_m2_authorization.py",
+      "positive_test": "test_valid_e0_is_only_precheck_not_permission",
+      "negative_test": "test_self_approval_denied",
+      "evidence_status": "SOURCE_AND_TEST_MAPPING_ONLY_NOT_INDEPENDENT_ACCEPTANCE",
+      "host_attestation": "NOT_ATTESTED"
+    },
+    {
+      "id": "task-execution",
+      "stage": "M4",
+      "source": "packages/agent-model/conformance/ama_vnext.py",
+      "entrypoint": "validate_bundle",
+      "test_file": "packages/agent-model/conformance/tests/test_m1_contracts.py",
+      "positive_test": "test_typed_task_effect_contract_is_statically_consistent",
+      "negative_test": "test_effect_run_cannot_change_identity",
+      "evidence_status": "SOURCE_AND_TEST_MAPPING_ONLY_NOT_INDEPENDENT_ACCEPTANCE",
+      "host_attestation": "NOT_ATTESTED"
+    },
+    {
+      "id": "evidence",
+      "stage": "M5",
+      "source": "packages/agent-model/conformance/ama_requirement_evidence.py",
+      "entrypoint": "inspect",
+      "test_file": "packages/agent-model/conformance/tests/test_ama_requirement_evidence.py",
+      "positive_test": "test_current_bridge_is_valid_but_incomplete",
+      "negative_test": "test_fabricated_full_acceptance_fails",
+      "evidence_status": "SOURCE_AND_TEST_MAPPING_ONLY_NOT_INDEPENDENT_ACCEPTANCE",
+      "host_attestation": "NOT_ATTESTED"
+    },
+    {
+      "id": "conformance",
+      "stage": "M5",
+      "source": "packages/agent-model/conformance/ama_fin02_catalog_audit.py",
+      "entrypoint": "audit",
+      "test_file": "packages/agent-model/conformance/tests/test_ama_fin02_catalog_audit.py",
+      "positive_test": "test_all_modules_have_candidate_contracts_not_completion",
+      "negative_test": "test_forged_completion_denied",
+      "evidence_status": "SOURCE_AND_TEST_MAPPING_ONLY_NOT_INDEPENDENT_ACCEPTANCE",
+      "host_attestation": "NOT_ATTESTED"
+    },
+    {
+      "id": "lifecycle",
+      "stage": "M6",
+      "source": "packages/agent-model/conformance/ama_fin02_migration.py",
+      "entrypoint": "assess_transition",
+      "test_file": "packages/agent-model/conformance/tests/test_ama_fin02_migration.py",
+      "positive_test": "test_no_change_is_non_authorizing",
+      "negative_test": "test_downgrade_holds",
+      "evidence_status": "SOURCE_AND_TEST_MAPPING_ONLY_NOT_INDEPENDENT_ACCEPTANCE",
+      "host_attestation": "NOT_ATTESTED"
+    },
+    {
+      "id": "governance",
+      "stage": "M6",
+      "source": "packages/agent-model/conformance/ama_realm.py",
+      "entrypoint": "check_realm",
+      "test_file": "packages/agent-model/conformance/tests/test_ama_blueprint.py",
+      "positive_test": "test_internal_realm_automatically_requires_f8_even_without_flag",
+      "negative_test": "test_internal_realm_cannot_detach_cdx",
+      "evidence_status": "SOURCE_AND_TEST_MAPPING_ONLY_NOT_INDEPENDENT_ACCEPTANCE",
+      "host_attestation": "NOT_ATTESTED"
+    }
+  ]
+}
