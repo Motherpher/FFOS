@@ -7,3 +7,7 @@ The workflow reads the public pinned source into an isolated runner; it executes
 ProjectHub may hold a REFERENCE or DERIVED link after governed adoption; no canonical ProjectHub state is written here. Domain adapters consume the review-only receipt and verify hashes; no automatic result adoption. CI artifacts expire; durable store not bound. Rollback: discard this branch, or revert reviewed integration changes; do not mutate source scenario or historical evidence.
 
 Authority: docs/specifications/DISPATCH.md, docs/specifications/PROJECTHUB-CONTRACT-v0.4.md, CDX-RUNTIME-001. WP01 FFOS admission #131 remains open; source-owner review needed.
+
+## Shared capability reference (2026-12-01)
+
+[ GAMA_SIMULATION — capability and Estate interfaces ](https://github.com/Hybrismannen/Gama/blob/4ba0843f8b0c0b5d0c5b0b30e87bdba738dd5077/docs/estate-capability.md) is the GAMA-owned explanatory reference, pinned for review. Documentation PR: [GAMA #5](https://github.com/Hybrismannen/Gama/pull/5). FFOS retains transport, work state and reconciliation; the reference explains GAMA's computational role, not admission. The existing pinned executable source and HOLD controls remain unchanged.
