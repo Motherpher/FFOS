@@ -6,6 +6,7 @@ alone never becomes 32/32 complete.
 import argparse
 import json
 from pathlib import Path
+from ama_fin02_semantic_modules import CANONICAL_CORE, CONTROLS
 
 ROOT = Path(__file__).resolve().parents[3]
 DIMENSIONS = ("contract", "negative", "migration", "blueprint")
@@ -21,18 +22,22 @@ def audit(inventory, catalog, *, evidence_attestor=None, exact_head=None):
     originals = {row["id"]: row for row in inventory.get("modules", [])}
     rows = catalog.get("modules", [])
     ids = [x.get("id") for x in rows]
-    if len(originals) != 32 or len(rows) != 32 or len(set(ids)) != 32 or set(ids) != set(originals):
+    if (len(originals) != 32 or len(rows) != 32 or len(set(ids)) != 32 or
+        set(ids) != set(originals) or set(originals) != set(CONTROLS)):
         findings.append("CATALOG_32_IDENTITY_MISMATCH")
     for item in rows:
         key = item.get("id")
         original = originals.get(key)
         if not original:
             continue
+        canonical_class = "CORE" if key in CANONICAL_CORE else "OPTIONAL"
+        if original.get("requirement") != canonical_class:
+            findings.append("CANONICAL_CLASSIFICATION_DRIFT:" + key)
         if item.get("stage") != original["milestone"]:
             findings.append("STAGE_MISMATCH:" + key)
-        if item.get("classification") != original["requirement"]:
+        if item.get("classification") != canonical_class:
             findings.append("CLASSIFICATION_MISMATCH:" + key)
-        if item.get("default_enabled") is not (original["requirement"] == "CORE"):
+        if item.get("default_enabled") is not (key in CANONICAL_CORE):
             findings.append("INVALID_DEFAULT:" + key)
         if not item.get("normative_capability") or not item.get("mandatory_denial_case"):
             findings.append("MISSING_NORMATIVE_OR_DENIAL:" + key)
