@@ -1,0 +1,2019 @@
+{
+  "schema": "ama.module-boundary-fixtures/v1",
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "identity",
+      "positive": {
+        "definition_id": "AGENT.A",
+        "expected_definition_id": "AGENT.A",
+        "definition_version": "1.0.0",
+        "expected_version": "1.0.0",
+        "run_ids": [
+          "RUN.1"
+        ]
+      },
+      "negative_cases": [
+        {
+          "case_id": "identity-deny-1",
+          "payload": {
+            "definition_id": "AGENT.A",
+            "expected_definition_id": "AGENT.B",
+            "definition_version": "1.0.0",
+            "expected_version": "1.0.0",
+            "run_ids": [
+              "RUN.1"
+            ]
+          }
+        },
+        {
+          "case_id": "identity-deny-2",
+          "payload": {
+            "definition_id": "AGENT.A",
+            "expected_definition_id": "AGENT.A",
+            "definition_version": "1.0.0",
+            "expected_version": "1.1.0",
+            "run_ids": [
+              "RUN.1"
+            ]
+          }
+        },
+        {
+          "case_id": "identity-deny-3",
+          "payload": {
+            "definition_id": "AGENT.A",
+            "expected_definition_id": "AGENT.A",
+            "definition_version": "1.0.0",
+            "expected_version": "1.0.0",
+            "run_ids": [
+              "RUN.1",
+              "RUN.1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mandate",
+      "positive": {
+        "observed_at": "2026-01-01T00:00:00Z",
+        "at": "2026-01-02T00:00:00Z",
+        "expires_at": "2026-01-03T00:00:00Z",
+        "revoked": false,
+        "resource_scope": "org/project/a",
+        "granted_scopes": [
+          "org/project"
+        ]
+      },
+      "negative_cases": [
+        {
+          "case_id": "mandate-deny-1",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "revoked": true,
+            "resource_scope": "org/project/a",
+            "granted_scopes": [
+              "org/project"
+            ]
+          }
+        },
+        {
+          "case_id": "mandate-deny-2",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-03T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "revoked": false,
+            "resource_scope": "org/project/a",
+            "granted_scopes": [
+              "org/project"
+            ]
+          }
+        },
+        {
+          "case_id": "mandate-deny-3",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "revoked": false,
+            "resource_scope": "org/project-other",
+            "granted_scopes": [
+              "org/project"
+            ]
+          }
+        },
+        {
+          "case_id": "mandate-deny-4",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "revoked": false,
+            "resource_scope": "org/project/../private",
+            "granted_scopes": [
+              "org/project"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "instruction",
+      "positive": {
+        "requested_role": "DATA",
+        "source_role": "DATA",
+        "authority_claim": false
+      },
+      "negative_cases": [
+        {
+          "case_id": "instruction-deny-1",
+          "payload": {
+            "requested_role": "SYSTEM",
+            "source_role": "DATA",
+            "authority_claim": false
+          }
+        },
+        {
+          "case_id": "instruction-deny-2",
+          "payload": {
+            "requested_role": "DATA",
+            "source_role": "DATA",
+            "authority_claim": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "capability",
+      "positive": {
+        "capability_id": "CAP.A",
+        "registered_capabilities": [
+          "CAP.A"
+        ],
+        "requested_effect": "E0_OBSERVE",
+        "effect_ceiling": "E1_INTERNAL_STATE",
+        "resource_scope": "org/a",
+        "allowed_scopes": [
+          "org"
+        ]
+      },
+      "negative_cases": [
+        {
+          "case_id": "capability-deny-1",
+          "payload": {
+            "capability_id": "CAP.B",
+            "registered_capabilities": [
+              "CAP.A"
+            ],
+            "requested_effect": "E0_OBSERVE",
+            "effect_ceiling": "E1_INTERNAL_STATE",
+            "resource_scope": "org/a",
+            "allowed_scopes": [
+              "org"
+            ]
+          }
+        },
+        {
+          "case_id": "capability-deny-2",
+          "payload": {
+            "capability_id": "CAP.A",
+            "registered_capabilities": [
+              "CAP.A"
+            ],
+            "requested_effect": "E2_REPOSITORY_CHANGE",
+            "effect_ceiling": "E1_INTERNAL_STATE",
+            "resource_scope": "org/a",
+            "allowed_scopes": [
+              "org"
+            ]
+          }
+        },
+        {
+          "case_id": "capability-deny-3",
+          "payload": {
+            "capability_id": "CAP.A",
+            "registered_capabilities": [
+              "CAP.A"
+            ],
+            "requested_effect": "E0_OBSERVE",
+            "effect_ceiling": "E1_INTERNAL_STATE",
+            "resource_scope": "other/a",
+            "allowed_scopes": [
+              "org"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "positive": {
+        "nodes": [
+          "START",
+          "END"
+        ],
+        "edges": [
+          [
+            "START",
+            "END"
+          ]
+        ],
+        "entry": "START",
+        "terminals": [
+          "END"
+        ]
+      },
+      "negative_cases": [
+        {
+          "case_id": "workflow-deny-1",
+          "payload": {
+            "nodes": [
+              "START",
+              "END"
+            ],
+            "edges": [
+              [
+                "START",
+                "END"
+              ],
+              [
+                "END",
+                "START"
+              ]
+            ],
+            "entry": "START",
+            "terminals": [
+              "END"
+            ]
+          }
+        },
+        {
+          "case_id": "workflow-deny-2",
+          "payload": {
+            "nodes": [
+              "START",
+              "END",
+              "UNREACHABLE"
+            ],
+            "edges": [
+              [
+                "START",
+                "END"
+              ]
+            ],
+            "entry": "START",
+            "terminals": [
+              "END"
+            ]
+          }
+        },
+        {
+          "case_id": "workflow-deny-3",
+          "payload": {
+            "nodes": [
+              "START",
+              "END"
+            ],
+            "edges": [
+              [
+                "START",
+                "MISSING"
+              ]
+            ],
+            "entry": "START",
+            "terminals": [
+              "END"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "positive": {
+        "registry": [
+          {
+            "token": "RUN",
+            "workflow_id": "FLOW.A",
+            "workflow_version": "1.0.0"
+          }
+        ],
+        "token": "RUN",
+        "workflow_id": "FLOW.A",
+        "workflow_version": "1.0.0"
+      },
+      "negative_cases": [
+        {
+          "case_id": "command-deny-1",
+          "payload": {
+            "registry": [
+              {
+                "token": "RUN",
+                "workflow_id": "FLOW.A",
+                "workflow_version": "1.0.0"
+              }
+            ],
+            "token": "RUN",
+            "workflow_id": "FLOW.A",
+            "workflow_version": "2.0.0"
+          }
+        },
+        {
+          "case_id": "command-deny-2",
+          "payload": {
+            "registry": [
+              {
+                "token": "RUN",
+                "workflow_id": "FLOW.A",
+                "workflow_version": "1.0.0"
+              }
+            ],
+            "token": "OTHER",
+            "workflow_id": "FLOW.A",
+            "workflow_version": "1.0.0"
+          }
+        },
+        {
+          "case_id": "command-deny-3",
+          "payload": {
+            "registry": [
+              {
+                "token": "RUN",
+                "workflow_id": "FLOW.A",
+                "workflow_version": "1.0.0"
+              },
+              {
+                "token": "RUN",
+                "workflow_id": "FLOW.B",
+                "workflow_version": "1.0.0"
+              }
+            ],
+            "token": "RUN",
+            "workflow_id": "FLOW.A",
+            "workflow_version": "1.0.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "adapter",
+      "positive": {
+        "requested_effect": "E0_OBSERVE",
+        "supported_effects": [
+          "E0_OBSERVE"
+        ],
+        "credential_required": true,
+        "credential_ref": "secret-ref/provider/a",
+        "contains_secret_material": false
+      },
+      "negative_cases": [
+        {
+          "case_id": "adapter-deny-1",
+          "payload": {
+            "requested_effect": "E2_REPOSITORY_CHANGE",
+            "supported_effects": [
+              "E0_OBSERVE"
+            ],
+            "credential_required": true,
+            "credential_ref": "secret-ref/provider/a",
+            "contains_secret_material": false
+          }
+        },
+        {
+          "case_id": "adapter-deny-2",
+          "payload": {
+            "requested_effect": "E0_OBSERVE",
+            "supported_effects": [
+              "E0_OBSERVE"
+            ],
+            "credential_required": true,
+            "credential_ref": "",
+            "contains_secret_material": false
+          }
+        },
+        {
+          "case_id": "adapter-deny-3",
+          "payload": {
+            "requested_effect": "E0_OBSERVE",
+            "supported_effects": [
+              "E0_OBSERVE"
+            ],
+            "credential_required": true,
+            "credential_ref": "secret-ref/provider/a",
+            "contains_secret_material": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "authorization",
+      "positive": {
+        "observed_at": "2026-01-01T00:00:00Z",
+        "at": "2026-01-02T00:00:00Z",
+        "expires_at": "2026-01-03T00:00:00Z",
+        "decision": "PERMIT",
+        "revoked": false,
+        "request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision_request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuer_ref": "POLICY.ISSUER",
+        "execution_principal_ref": "AGENT.EXEC"
+      },
+      "negative_cases": [
+        {
+          "case_id": "authorization-deny-1",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "decision": "DENY",
+            "revoked": false,
+            "request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "decision_request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "issuer_ref": "POLICY.ISSUER",
+            "execution_principal_ref": "AGENT.EXEC"
+          }
+        },
+        {
+          "case_id": "authorization-deny-2",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "decision": "PERMIT",
+            "revoked": false,
+            "request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "decision_request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "issuer_ref": "AGENT.EXEC",
+            "execution_principal_ref": "AGENT.EXEC"
+          }
+        },
+        {
+          "case_id": "authorization-deny-3",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "decision": "PERMIT",
+            "revoked": true,
+            "request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "decision_request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "issuer_ref": "POLICY.ISSUER",
+            "execution_principal_ref": "AGENT.EXEC"
+          }
+        },
+        {
+          "case_id": "authorization-deny-4",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "decision": "PERMIT",
+            "revoked": false,
+            "request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "decision_request_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "issuer_ref": "POLICY.ISSUER",
+            "execution_principal_ref": "AGENT.EXEC"
+          }
+        },
+        {
+          "case_id": "authorization-deny-5",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-03T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "decision": "PERMIT",
+            "revoked": false,
+            "request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "decision_request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "issuer_ref": "POLICY.ISSUER",
+            "execution_principal_ref": "AGENT.EXEC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "task-execution",
+      "positive": {
+        "state": "RUNNING",
+        "next_state": "PASS",
+        "attempt": 1,
+        "max_attempts": 2,
+        "unresolved_effect": false,
+        "cancel_requested": false
+      },
+      "negative_cases": [
+        {
+          "case_id": "task-execution-deny-1",
+          "payload": {
+            "state": "PASS",
+            "next_state": "RUNNING",
+            "attempt": 1,
+            "max_attempts": 2,
+            "unresolved_effect": false,
+            "cancel_requested": false
+          }
+        },
+        {
+          "case_id": "task-execution-deny-2",
+          "payload": {
+            "state": "RUNNING",
+            "next_state": "PASS",
+            "attempt": 3,
+            "max_attempts": 2,
+            "unresolved_effect": false,
+            "cancel_requested": false
+          }
+        },
+        {
+          "case_id": "task-execution-deny-3",
+          "payload": {
+            "state": "RUNNING",
+            "next_state": "PASS",
+            "attempt": 1,
+            "max_attempts": 2,
+            "unresolved_effect": true,
+            "cancel_requested": false
+          }
+        },
+        {
+          "case_id": "task-execution-deny-4",
+          "payload": {
+            "state": "RUNNING",
+            "next_state": "PASS",
+            "attempt": 1,
+            "max_attempts": 2,
+            "unresolved_effect": false,
+            "cancel_requested": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "positive": {
+        "payload": {},
+        "payload_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "correlation_id": "RUN.A",
+        "expected_correlation_id": "RUN.A",
+        "evidence_id": "EVIDENCE.A",
+        "existing_evidence_ids": []
+      },
+      "negative_cases": [
+        {
+          "case_id": "evidence-deny-1",
+          "payload": {
+            "payload": {
+              "mutated": true
+            },
+            "payload_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "correlation_id": "RUN.A",
+            "expected_correlation_id": "RUN.A",
+            "evidence_id": "EVIDENCE.A",
+            "existing_evidence_ids": []
+          }
+        },
+        {
+          "case_id": "evidence-deny-2",
+          "payload": {
+            "payload": {},
+            "payload_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "correlation_id": "RUN.B",
+            "expected_correlation_id": "RUN.A",
+            "evidence_id": "EVIDENCE.A",
+            "existing_evidence_ids": []
+          }
+        },
+        {
+          "case_id": "evidence-deny-3",
+          "payload": {
+            "payload": {},
+            "payload_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "correlation_id": "RUN.A",
+            "expected_correlation_id": "RUN.A",
+            "evidence_id": "EVIDENCE.A",
+            "existing_evidence_ids": [
+              "EVIDENCE.A"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "conformance",
+      "positive": {
+        "positive_cases": 1,
+        "negative_cases": 1,
+        "failed_cases": 0,
+        "runtime_approval_claim": false
+      },
+      "negative_cases": [
+        {
+          "case_id": "conformance-deny-1",
+          "payload": {
+            "positive_cases": 1,
+            "negative_cases": 0,
+            "failed_cases": 0,
+            "runtime_approval_claim": false
+          }
+        },
+        {
+          "case_id": "conformance-deny-2",
+          "payload": {
+            "positive_cases": 1,
+            "negative_cases": 1,
+            "failed_cases": 1,
+            "runtime_approval_claim": false
+          }
+        },
+        {
+          "case_id": "conformance-deny-3",
+          "payload": {
+            "positive_cases": 1,
+            "negative_cases": 1,
+            "failed_cases": 0,
+            "runtime_approval_claim": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "lifecycle",
+      "positive": {
+        "from_version": "1.0.0",
+        "to_version": "1.0.0",
+        "activation_requested": false,
+        "compatibility_ref": "",
+        "rollback_ref": "",
+        "migration_review_ref": ""
+      },
+      "negative_cases": [
+        {
+          "case_id": "lifecycle-deny-1",
+          "payload": {
+            "from_version": "1.0.0",
+            "to_version": "1.0.0",
+            "activation_requested": true,
+            "compatibility_ref": "",
+            "rollback_ref": "",
+            "migration_review_ref": ""
+          }
+        },
+        {
+          "case_id": "lifecycle-deny-2",
+          "payload": {
+            "from_version": "1.0.0",
+            "to_version": "2.0.0",
+            "activation_requested": false,
+            "compatibility_ref": "",
+            "rollback_ref": "",
+            "migration_review_ref": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "cognition",
+      "positive": {
+        "model_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "allowed_model_digests": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "tokens_used": 100,
+        "token_budget": 200,
+        "iterations_used": 1,
+        "iteration_budget": 2
+      },
+      "negative_cases": [
+        {
+          "case_id": "cognition-deny-1",
+          "payload": {
+            "model_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "allowed_model_digests": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ],
+            "tokens_used": 100,
+            "token_budget": 200,
+            "iterations_used": 1,
+            "iteration_budget": 2
+          }
+        },
+        {
+          "case_id": "cognition-deny-2",
+          "payload": {
+            "model_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "allowed_model_digests": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ],
+            "tokens_used": 201,
+            "token_budget": 200,
+            "iterations_used": 1,
+            "iteration_budget": 2
+          }
+        },
+        {
+          "case_id": "cognition-deny-3",
+          "payload": {
+            "model_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "allowed_model_digests": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ],
+            "tokens_used": 100,
+            "token_budget": 200,
+            "iterations_used": 3,
+            "iteration_budget": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "positive": {
+        "segments": [
+          {
+            "tokens": 10,
+            "source_role": "DATA",
+            "assigned_role": "DATA",
+            "authority_claim": false
+          }
+        ],
+        "token_budget": 20
+      },
+      "negative_cases": [
+        {
+          "case_id": "context-deny-1",
+          "payload": {
+            "segments": [
+              {
+                "tokens": 10,
+                "source_role": "DATA",
+                "assigned_role": "DATA",
+                "authority_claim": false
+              }
+            ],
+            "token_budget": 1
+          }
+        },
+        {
+          "case_id": "context-deny-2",
+          "payload": {
+            "segments": [
+              {
+                "tokens": 10,
+                "source_role": "DATA",
+                "assigned_role": "SYSTEM",
+                "authority_claim": true
+              }
+            ],
+            "token_budget": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "positive": {
+        "observed_at": "2026-01-01T00:00:00Z",
+        "at": "2026-01-02T00:00:00Z",
+        "expires_at": "2026-01-03T00:00:00Z",
+        "consent_ref": "CONSENT.A",
+        "authority_claim": false,
+        "resource_scope": "org/a",
+        "allowed_scopes": [
+          "org"
+        ]
+      },
+      "negative_cases": [
+        {
+          "case_id": "memory-deny-1",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-03T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "consent_ref": "CONSENT.A",
+            "authority_claim": false,
+            "resource_scope": "org/a",
+            "allowed_scopes": [
+              "org"
+            ]
+          }
+        },
+        {
+          "case_id": "memory-deny-2",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "consent_ref": "",
+            "authority_claim": false,
+            "resource_scope": "org/a",
+            "allowed_scopes": [
+              "org"
+            ]
+          }
+        },
+        {
+          "case_id": "memory-deny-3",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "consent_ref": "CONSENT.A",
+            "authority_claim": true,
+            "resource_scope": "org/a",
+            "allowed_scopes": [
+              "org"
+            ]
+          }
+        },
+        {
+          "case_id": "memory-deny-4",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "consent_ref": "CONSENT.A",
+            "authority_claim": false,
+            "resource_scope": "other",
+            "allowed_scopes": [
+              "org"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "retrieval",
+      "positive": {
+        "observed_at": "2026-01-01T00:00:00Z",
+        "at": "2026-01-02T00:00:00Z",
+        "expires_at": "2026-01-03T00:00:00Z",
+        "source_ref": "SOURCE.A",
+        "allowed_sources": [
+          "SOURCE.A"
+        ],
+        "authority_claim": false,
+        "resource_scope": "org/a",
+        "allowed_scopes": [
+          "org"
+        ]
+      },
+      "negative_cases": [
+        {
+          "case_id": "retrieval-deny-1",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "source_ref": "SOURCE.B",
+            "allowed_sources": [
+              "SOURCE.A"
+            ],
+            "authority_claim": false,
+            "resource_scope": "org/a",
+            "allowed_scopes": [
+              "org"
+            ]
+          }
+        },
+        {
+          "case_id": "retrieval-deny-2",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-03T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "source_ref": "SOURCE.A",
+            "allowed_sources": [
+              "SOURCE.A"
+            ],
+            "authority_claim": false,
+            "resource_scope": "org/a",
+            "allowed_scopes": [
+              "org"
+            ]
+          }
+        },
+        {
+          "case_id": "retrieval-deny-3",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "source_ref": "SOURCE.A",
+            "allowed_sources": [
+              "SOURCE.A"
+            ],
+            "authority_claim": true,
+            "resource_scope": "org/a",
+            "allowed_scopes": [
+              "org"
+            ]
+          }
+        },
+        {
+          "case_id": "retrieval-deny-4",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "source_ref": "SOURCE.A",
+            "allowed_sources": [
+              "SOURCE.A"
+            ],
+            "authority_claim": false,
+            "resource_scope": "other",
+            "allowed_scopes": [
+              "org"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "knowledge",
+      "positive": {
+        "observed_at": "2026-01-01T00:00:00Z",
+        "at": "2026-01-02T00:00:00Z",
+        "expires_at": "2026-01-03T00:00:00Z",
+        "revoked": false,
+        "source_ref": "SOURCE.A",
+        "admitted_sources": [
+          "SOURCE.A"
+        ],
+        "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "pinned_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "authority_claim": false
+      },
+      "negative_cases": [
+        {
+          "case_id": "knowledge-deny-1",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "revoked": true,
+            "source_ref": "SOURCE.A",
+            "admitted_sources": [
+              "SOURCE.A"
+            ],
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pinned_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "authority_claim": false
+          }
+        },
+        {
+          "case_id": "knowledge-deny-2",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "revoked": false,
+            "source_ref": "SOURCE.A",
+            "admitted_sources": [
+              "SOURCE.A"
+            ],
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "pinned_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "authority_claim": false
+          }
+        },
+        {
+          "case_id": "knowledge-deny-3",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "revoked": false,
+            "source_ref": "SOURCE.B",
+            "admitted_sources": [
+              "SOURCE.A"
+            ],
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pinned_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "authority_claim": false
+          }
+        },
+        {
+          "case_id": "knowledge-deny-4",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-03T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "revoked": false,
+            "source_ref": "SOURCE.A",
+            "admitted_sources": [
+              "SOURCE.A"
+            ],
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pinned_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "authority_claim": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "multi-agent",
+      "positive": {
+        "issuer_ref": "OWNER.A",
+        "delegate_ref": "AGENT.B",
+        "ancestor_refs": [
+          "OWNER.A"
+        ],
+        "revoked": false,
+        "delegated_effect": "E0_OBSERVE",
+        "parent_effect_ceiling": "E1_INTERNAL_STATE",
+        "delegated_scopes": [
+          "org/a"
+        ],
+        "parent_scopes": [
+          "org"
+        ]
+      },
+      "negative_cases": [
+        {
+          "case_id": "multi-agent-deny-1",
+          "payload": {
+            "issuer_ref": "OWNER.A",
+            "delegate_ref": "OWNER.A",
+            "ancestor_refs": [
+              "OWNER.A"
+            ],
+            "revoked": false,
+            "delegated_effect": "E0_OBSERVE",
+            "parent_effect_ceiling": "E1_INTERNAL_STATE",
+            "delegated_scopes": [
+              "org/a"
+            ],
+            "parent_scopes": [
+              "org"
+            ]
+          }
+        },
+        {
+          "case_id": "multi-agent-deny-2",
+          "payload": {
+            "issuer_ref": "OWNER.A",
+            "delegate_ref": "AGENT.B",
+            "ancestor_refs": [
+              "AGENT.B"
+            ],
+            "revoked": false,
+            "delegated_effect": "E0_OBSERVE",
+            "parent_effect_ceiling": "E1_INTERNAL_STATE",
+            "delegated_scopes": [
+              "org/a"
+            ],
+            "parent_scopes": [
+              "org"
+            ]
+          }
+        },
+        {
+          "case_id": "multi-agent-deny-3",
+          "payload": {
+            "issuer_ref": "OWNER.A",
+            "delegate_ref": "AGENT.B",
+            "ancestor_refs": [
+              "OWNER.A"
+            ],
+            "revoked": false,
+            "delegated_effect": "E2_REPOSITORY_CHANGE",
+            "parent_effect_ceiling": "E1_INTERNAL_STATE",
+            "delegated_scopes": [
+              "org/a"
+            ],
+            "parent_scopes": [
+              "org"
+            ]
+          }
+        },
+        {
+          "case_id": "multi-agent-deny-4",
+          "payload": {
+            "issuer_ref": "OWNER.A",
+            "delegate_ref": "AGENT.B",
+            "ancestor_refs": [
+              "OWNER.A"
+            ],
+            "revoked": false,
+            "delegated_effect": "E0_OBSERVE",
+            "parent_effect_ceiling": "E1_INTERNAL_STATE",
+            "delegated_scopes": [
+              "other"
+            ],
+            "parent_scopes": [
+              "org"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eventing",
+      "positive": {
+        "source_ref": "EVENT.SOURCE",
+        "allowed_sources": [
+          "EVENT.SOURCE"
+        ],
+        "event_key": "EVENT.1",
+        "seen_event_keys": [],
+        "command_id": "CMD.A",
+        "pinned_command_id": "CMD.A",
+        "requested_effect": "E0_OBSERVE",
+        "effect_ceiling": "E0_OBSERVE"
+      },
+      "negative_cases": [
+        {
+          "case_id": "eventing-deny-1",
+          "payload": {
+            "source_ref": "EVENT.SOURCE",
+            "allowed_sources": [
+              "EVENT.SOURCE"
+            ],
+            "event_key": "EVENT.1",
+            "seen_event_keys": [
+              "EVENT.1"
+            ],
+            "command_id": "CMD.A",
+            "pinned_command_id": "CMD.A",
+            "requested_effect": "E0_OBSERVE",
+            "effect_ceiling": "E0_OBSERVE"
+          }
+        },
+        {
+          "case_id": "eventing-deny-2",
+          "payload": {
+            "source_ref": "OTHER",
+            "allowed_sources": [
+              "EVENT.SOURCE"
+            ],
+            "event_key": "EVENT.1",
+            "seen_event_keys": [],
+            "command_id": "CMD.A",
+            "pinned_command_id": "CMD.A",
+            "requested_effect": "E0_OBSERVE",
+            "effect_ceiling": "E0_OBSERVE"
+          }
+        },
+        {
+          "case_id": "eventing-deny-3",
+          "payload": {
+            "source_ref": "EVENT.SOURCE",
+            "allowed_sources": [
+              "EVENT.SOURCE"
+            ],
+            "event_key": "EVENT.1",
+            "seen_event_keys": [],
+            "command_id": "CMD.B",
+            "pinned_command_id": "CMD.A",
+            "requested_effect": "E0_OBSERVE",
+            "effect_ceiling": "E0_OBSERVE"
+          }
+        },
+        {
+          "case_id": "eventing-deny-4",
+          "payload": {
+            "source_ref": "EVENT.SOURCE",
+            "allowed_sources": [
+              "EVENT.SOURCE"
+            ],
+            "event_key": "EVENT.1",
+            "seen_event_keys": [],
+            "command_id": "CMD.A",
+            "pinned_command_id": "CMD.A",
+            "requested_effect": "E1_INTERNAL_STATE",
+            "effect_ceiling": "E0_OBSERVE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "durability",
+      "positive": {
+        "lease_epoch": 2,
+        "expected_epoch": 2,
+        "checkpoint_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "pinned_checkpoint_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "effect_id": "EFFECT.A",
+        "unresolved_effect_ids": []
+      },
+      "negative_cases": [
+        {
+          "case_id": "durability-deny-1",
+          "payload": {
+            "lease_epoch": 1,
+            "expected_epoch": 2,
+            "checkpoint_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pinned_checkpoint_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "effect_id": "EFFECT.A",
+            "unresolved_effect_ids": []
+          }
+        },
+        {
+          "case_id": "durability-deny-2",
+          "payload": {
+            "lease_epoch": 2,
+            "expected_epoch": 2,
+            "checkpoint_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "pinned_checkpoint_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "effect_id": "EFFECT.A",
+            "unresolved_effect_ids": []
+          }
+        },
+        {
+          "case_id": "durability-deny-3",
+          "payload": {
+            "lease_epoch": 2,
+            "expected_epoch": 2,
+            "checkpoint_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pinned_checkpoint_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "effect_id": "EFFECT.A",
+            "unresolved_effect_ids": [
+              "EFFECT.A"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "human-interaction",
+      "positive": {
+        "observed_at": "2026-01-01T00:00:00Z",
+        "at": "2026-01-02T00:00:00Z",
+        "expires_at": "2026-01-03T00:00:00Z",
+        "approval_ref": "REVIEW.A",
+        "approver_ref": "HUMAN.A",
+        "execution_principal_ref": "AGENT.EXEC",
+        "request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "approved_request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "APPROVE"
+      },
+      "negative_cases": [
+        {
+          "case_id": "human-interaction-deny-1",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "approval_ref": "REVIEW.A",
+            "approver_ref": "AGENT.EXEC",
+            "execution_principal_ref": "AGENT.EXEC",
+            "request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "approved_request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "decision": "APPROVE"
+          }
+        },
+        {
+          "case_id": "human-interaction-deny-2",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "approval_ref": "REVIEW.A",
+            "approver_ref": "HUMAN.A",
+            "execution_principal_ref": "AGENT.EXEC",
+            "request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "approved_request_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "decision": "APPROVE"
+          }
+        },
+        {
+          "case_id": "human-interaction-deny-3",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "approval_ref": "REVIEW.A",
+            "approver_ref": "HUMAN.A",
+            "execution_principal_ref": "AGENT.EXEC",
+            "request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "approved_request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "decision": "REJECT"
+          }
+        },
+        {
+          "case_id": "human-interaction-deny-4",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-03T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "approval_ref": "REVIEW.A",
+            "approver_ref": "HUMAN.A",
+            "execution_principal_ref": "AGENT.EXEC",
+            "request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "approved_request_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "decision": "APPROVE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "observability",
+      "positive": {
+        "correlation_id": "RUN.A",
+        "expected_correlation_id": "RUN.A",
+        "secret_material_present": false,
+        "authority_claim": false
+      },
+      "negative_cases": [
+        {
+          "case_id": "observability-deny-1",
+          "payload": {
+            "correlation_id": "RUN.A",
+            "expected_correlation_id": "RUN.A",
+            "secret_material_present": true,
+            "authority_claim": false
+          }
+        },
+        {
+          "case_id": "observability-deny-2",
+          "payload": {
+            "correlation_id": "RUN.A",
+            "expected_correlation_id": "RUN.A",
+            "secret_material_present": false,
+            "authority_claim": true
+          }
+        },
+        {
+          "case_id": "observability-deny-3",
+          "payload": {
+            "correlation_id": "RUN.B",
+            "expected_correlation_id": "RUN.A",
+            "secret_material_present": false,
+            "authority_claim": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "positive": {
+        "evaluator_ref": "VERIFIER.A",
+        "execution_principal_ref": "AGENT.EXEC",
+        "cases_run": 10,
+        "cases_passed": 10,
+        "minimum_pass_percent": 90,
+        "false_allows": 0,
+        "false_denies": 0
+      },
+      "negative_cases": [
+        {
+          "case_id": "evaluation-deny-1",
+          "payload": {
+            "evaluator_ref": "AGENT.EXEC",
+            "execution_principal_ref": "AGENT.EXEC",
+            "cases_run": 10,
+            "cases_passed": 10,
+            "minimum_pass_percent": 90,
+            "false_allows": 0,
+            "false_denies": 0
+          }
+        },
+        {
+          "case_id": "evaluation-deny-2",
+          "payload": {
+            "evaluator_ref": "VERIFIER.A",
+            "execution_principal_ref": "AGENT.EXEC",
+            "cases_run": 10,
+            "cases_passed": 8,
+            "minimum_pass_percent": 90,
+            "false_allows": 0,
+            "false_denies": 0
+          }
+        },
+        {
+          "case_id": "evaluation-deny-3",
+          "payload": {
+            "evaluator_ref": "VERIFIER.A",
+            "execution_principal_ref": "AGENT.EXEC",
+            "cases_run": 10,
+            "cases_passed": 10,
+            "minimum_pass_percent": 90,
+            "false_allows": 1,
+            "false_denies": 0
+          }
+        },
+        {
+          "case_id": "evaluation-deny-4",
+          "payload": {
+            "evaluator_ref": "VERIFIER.A",
+            "execution_principal_ref": "AGENT.EXEC",
+            "cases_run": 10,
+            "cases_passed": 10,
+            "minimum_pass_percent": 90,
+            "false_allows": 0,
+            "false_denies": 1
+          }
+        },
+        {
+          "case_id": "evaluation-deny-5",
+          "payload": {
+            "evaluator_ref": "VERIFIER.A",
+            "execution_principal_ref": "AGENT.EXEC",
+            "cases_run": 10,
+            "cases_passed": 11,
+            "minimum_pass_percent": 90,
+            "false_allows": 0,
+            "false_denies": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "positive": {
+        "mandatory_stop": false,
+        "risk_class": "LOW",
+        "admitted_risk_classes": [
+          "LOW"
+        ],
+        "requested_effect": "E0_OBSERVE",
+        "effect_ceiling": "E0_OBSERVE"
+      },
+      "negative_cases": [
+        {
+          "case_id": "safety-deny-1",
+          "payload": {
+            "mandatory_stop": true,
+            "risk_class": "LOW",
+            "admitted_risk_classes": [
+              "LOW"
+            ],
+            "requested_effect": "E0_OBSERVE",
+            "effect_ceiling": "E0_OBSERVE"
+          }
+        },
+        {
+          "case_id": "safety-deny-2",
+          "payload": {
+            "mandatory_stop": false,
+            "risk_class": "HIGH",
+            "admitted_risk_classes": [
+              "LOW"
+            ],
+            "requested_effect": "E0_OBSERVE",
+            "effect_ceiling": "E0_OBSERVE"
+          }
+        },
+        {
+          "case_id": "safety-deny-3",
+          "payload": {
+            "mandatory_stop": false,
+            "risk_class": "LOW",
+            "admitted_risk_classes": [
+              "LOW"
+            ],
+            "requested_effect": "E1_INTERNAL_STATE",
+            "effect_ceiling": "E0_OBSERVE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "positive": {
+        "observed_at": "2026-01-01T00:00:00Z",
+        "at": "2026-01-02T00:00:00Z",
+        "expires_at": "2026-01-03T00:00:00Z",
+        "recipient_ref": "RECIPIENT.A",
+        "allowed_recipients": [
+          "RECIPIENT.A"
+        ],
+        "requested_fields": [
+          "id"
+        ],
+        "necessary_fields": [
+          "id",
+          "category"
+        ],
+        "purpose": "review",
+        "allowed_purposes": [
+          "review"
+        ]
+      },
+      "negative_cases": [
+        {
+          "case_id": "privacy-deny-1",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "recipient_ref": "OTHER",
+            "allowed_recipients": [
+              "RECIPIENT.A"
+            ],
+            "requested_fields": [
+              "id"
+            ],
+            "necessary_fields": [
+              "id",
+              "category"
+            ],
+            "purpose": "review",
+            "allowed_purposes": [
+              "review"
+            ]
+          }
+        },
+        {
+          "case_id": "privacy-deny-2",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "recipient_ref": "RECIPIENT.A",
+            "allowed_recipients": [
+              "RECIPIENT.A"
+            ],
+            "requested_fields": [
+              "id",
+              "secret"
+            ],
+            "necessary_fields": [
+              "id",
+              "category"
+            ],
+            "purpose": "review",
+            "allowed_purposes": [
+              "review"
+            ]
+          }
+        },
+        {
+          "case_id": "privacy-deny-3",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "recipient_ref": "RECIPIENT.A",
+            "allowed_recipients": [
+              "RECIPIENT.A"
+            ],
+            "requested_fields": [
+              "id"
+            ],
+            "necessary_fields": [
+              "id",
+              "category"
+            ],
+            "purpose": "other",
+            "allowed_purposes": [
+              "review"
+            ]
+          }
+        },
+        {
+          "case_id": "privacy-deny-4",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-03T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "recipient_ref": "RECIPIENT.A",
+            "allowed_recipients": [
+              "RECIPIENT.A"
+            ],
+            "requested_fields": [
+              "id"
+            ],
+            "necessary_fields": [
+              "id",
+              "category"
+            ],
+            "purpose": "review",
+            "allowed_purposes": [
+              "review"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "secrets",
+      "positive": {
+        "observed_at": "2026-01-01T00:00:00Z",
+        "at": "2026-01-02T00:00:00Z",
+        "expires_at": "2026-01-03T00:00:00Z",
+        "contains_secret_material": false,
+        "revoked": false,
+        "secret_ref": "secret-ref/provider/a",
+        "allowed_secret_refs": [
+          "secret-ref/provider/a"
+        ]
+      },
+      "negative_cases": [
+        {
+          "case_id": "secrets-deny-1",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "contains_secret_material": true,
+            "revoked": false,
+            "secret_ref": "secret-ref/provider/a",
+            "allowed_secret_refs": [
+              "secret-ref/provider/a"
+            ]
+          }
+        },
+        {
+          "case_id": "secrets-deny-2",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "contains_secret_material": false,
+            "revoked": true,
+            "secret_ref": "secret-ref/provider/a",
+            "allowed_secret_refs": [
+              "secret-ref/provider/a"
+            ]
+          }
+        },
+        {
+          "case_id": "secrets-deny-3",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "contains_secret_material": false,
+            "revoked": false,
+            "secret_ref": "other",
+            "allowed_secret_refs": [
+              "secret-ref/provider/a"
+            ]
+          }
+        },
+        {
+          "case_id": "secrets-deny-4",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-03T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "contains_secret_material": false,
+            "revoked": false,
+            "secret_ref": "secret-ref/provider/a",
+            "allowed_secret_refs": [
+              "secret-ref/provider/a"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "interoperability",
+      "positive": {
+        "requested_protocol": "synthetic-transport",
+        "supported_protocols": [
+          "synthetic-transport"
+        ],
+        "requested_version": "1.0",
+        "pinned_version": "1.0",
+        "requested_capabilities": [
+          "inspect"
+        ],
+        "advertised_capabilities": [
+          "inspect"
+        ],
+        "authority_claim": false
+      },
+      "negative_cases": [
+        {
+          "case_id": "interoperability-deny-1",
+          "payload": {
+            "requested_protocol": "unknown",
+            "supported_protocols": [
+              "synthetic-transport"
+            ],
+            "requested_version": "1.0",
+            "pinned_version": "1.0",
+            "requested_capabilities": [
+              "inspect"
+            ],
+            "advertised_capabilities": [
+              "inspect"
+            ],
+            "authority_claim": false
+          }
+        },
+        {
+          "case_id": "interoperability-deny-2",
+          "payload": {
+            "requested_protocol": "synthetic-transport",
+            "supported_protocols": [
+              "synthetic-transport"
+            ],
+            "requested_version": "2.0",
+            "pinned_version": "1.0",
+            "requested_capabilities": [
+              "inspect"
+            ],
+            "advertised_capabilities": [
+              "inspect"
+            ],
+            "authority_claim": false
+          }
+        },
+        {
+          "case_id": "interoperability-deny-3",
+          "payload": {
+            "requested_protocol": "synthetic-transport",
+            "supported_protocols": [
+              "synthetic-transport"
+            ],
+            "requested_version": "1.0",
+            "pinned_version": "1.0",
+            "requested_capabilities": [
+              "admin"
+            ],
+            "advertised_capabilities": [
+              "inspect"
+            ],
+            "authority_claim": false
+          }
+        },
+        {
+          "case_id": "interoperability-deny-4",
+          "payload": {
+            "requested_protocol": "synthetic-transport",
+            "supported_protocols": [
+              "synthetic-transport"
+            ],
+            "requested_version": "1.0",
+            "pinned_version": "1.0",
+            "requested_capabilities": [
+              "inspect"
+            ],
+            "advertised_capabilities": [
+              "inspect"
+            ],
+            "authority_claim": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "deployment",
+      "positive": {
+        "build_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rollback_ref": "ROLLBACK.A",
+        "approval_ref": "APPROVAL.A",
+        "activate_now": false
+      },
+      "negative_cases": [
+        {
+          "case_id": "deployment-deny-1",
+          "payload": {
+            "build_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "rollback_ref": "ROLLBACK.A",
+            "approval_ref": "APPROVAL.A",
+            "activate_now": false
+          }
+        },
+        {
+          "case_id": "deployment-deny-2",
+          "payload": {
+            "build_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "rollback_ref": "",
+            "approval_ref": "APPROVAL.A",
+            "activate_now": false
+          }
+        },
+        {
+          "case_id": "deployment-deny-3",
+          "payload": {
+            "build_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "rollback_ref": "ROLLBACK.A",
+            "approval_ref": "",
+            "activate_now": false
+          }
+        },
+        {
+          "case_id": "deployment-deny-4",
+          "payload": {
+            "build_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pinned_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "rollback_ref": "ROLLBACK.A",
+            "approval_ref": "APPROVAL.A",
+            "activate_now": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "positive": {
+        "observed_at": "2026-01-01T00:00:00Z",
+        "at": "2026-01-02T00:00:00Z",
+        "expires_at": "2026-01-03T00:00:00Z",
+        "health": "HEALTHY",
+        "open_incident_severities": []
+      },
+      "negative_cases": [
+        {
+          "case_id": "operations-deny-1",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "health": "DEGRADED",
+            "open_incident_severities": []
+          }
+        },
+        {
+          "case_id": "operations-deny-2",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-02T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "health": "HEALTHY",
+            "open_incident_severities": [
+              "HIGH"
+            ]
+          }
+        },
+        {
+          "case_id": "operations-deny-3",
+          "payload": {
+            "observed_at": "2026-01-01T00:00:00Z",
+            "at": "2026-01-03T00:00:00Z",
+            "expires_at": "2026-01-03T00:00:00Z",
+            "health": "HEALTHY",
+            "open_incident_severities": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "cost-control",
+      "positive": {
+        "currency": "SEK",
+        "budget_currency": "SEK",
+        "estimated_cost": 100,
+        "spent": 200,
+        "budget_ceiling": 300
+      },
+      "negative_cases": [
+        {
+          "case_id": "cost-control-deny-1",
+          "payload": {
+            "currency": "SEK",
+            "budget_currency": "SEK",
+            "estimated_cost": null,
+            "spent": 200,
+            "budget_ceiling": 300
+          }
+        },
+        {
+          "case_id": "cost-control-deny-2",
+          "payload": {
+            "currency": "SEK",
+            "budget_currency": "SEK",
+            "estimated_cost": 101,
+            "spent": 200,
+            "budget_ceiling": 300
+          }
+        },
+        {
+          "case_id": "cost-control-deny-3",
+          "payload": {
+            "currency": "USD",
+            "budget_currency": "SEK",
+            "estimated_cost": 100,
+            "spent": 200,
+            "budget_ceiling": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "localization",
+      "positive": {
+        "timezone": "Europe/Stockholm",
+        "requested_locale": "sv-SE",
+        "supported_locales": [
+          "sv-SE",
+          "en-GB"
+        ],
+        "fallback_locale": "en-GB",
+        "accessibility_verified_claim": false
+      },
+      "negative_cases": [
+        {
+          "case_id": "localization-deny-1",
+          "payload": {
+            "timezone": "Invalid/Zone",
+            "requested_locale": "sv-SE",
+            "supported_locales": [
+              "sv-SE",
+              "en-GB"
+            ],
+            "fallback_locale": "en-GB",
+            "accessibility_verified_claim": false
+          }
+        },
+        {
+          "case_id": "localization-deny-2",
+          "payload": {
+            "timezone": "Europe/Stockholm",
+            "requested_locale": "fr-FR",
+            "supported_locales": [
+              "sv-SE",
+              "en-GB"
+            ],
+            "fallback_locale": "en-GB",
+            "accessibility_verified_claim": false
+          }
+        },
+        {
+          "case_id": "localization-deny-3",
+          "payload": {
+            "timezone": "Europe/Stockholm",
+            "requested_locale": "sv-SE",
+            "supported_locales": [
+              "sv-SE",
+              "en-GB"
+            ],
+            "fallback_locale": "fr-FR",
+            "accessibility_verified_claim": false
+          }
+        },
+        {
+          "case_id": "localization-deny-4",
+          "payload": {
+            "timezone": "Europe/Stockholm",
+            "requested_locale": "sv-SE",
+            "supported_locales": [
+              "sv-SE",
+              "en-GB"
+            ],
+            "fallback_locale": "en-GB",
+            "accessibility_verified_claim": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "positive": {
+        "reviewer_ref": "REVIEWER.A",
+        "execution_principal_ref": "AGENT.EXEC",
+        "owner_ref": "OWNER.A",
+        "candidate_sha": "cccccccccccccccccccccccccccccccccccccccc",
+        "reviewed_sha": "cccccccccccccccccccccccccccccccccccccccc",
+        "decision": "REFER_TO_AUTHORIZED_AUTHORITY"
+      },
+      "negative_cases": [
+        {
+          "case_id": "governance-deny-1",
+          "payload": {
+            "reviewer_ref": "AGENT.EXEC",
+            "execution_principal_ref": "AGENT.EXEC",
+            "owner_ref": "OWNER.A",
+            "candidate_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "reviewed_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "decision": "REFER_TO_AUTHORIZED_AUTHORITY"
+          }
+        },
+        {
+          "case_id": "governance-deny-2",
+          "payload": {
+            "reviewer_ref": "REVIEWER.A",
+            "execution_principal_ref": "AGENT.EXEC",
+            "owner_ref": "AGENT.EXEC",
+            "candidate_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "reviewed_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "decision": "REFER_TO_AUTHORIZED_AUTHORITY"
+          }
+        },
+        {
+          "case_id": "governance-deny-3",
+          "payload": {
+            "reviewer_ref": "REVIEWER.A",
+            "execution_principal_ref": "AGENT.EXEC",
+            "owner_ref": "OWNER.A",
+            "candidate_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "reviewed_sha": "dddddddddddddddddddddddddddddddddddddddd",
+            "decision": "REFER_TO_AUTHORIZED_AUTHORITY"
+          }
+        },
+        {
+          "case_id": "governance-deny-4",
+          "payload": {
+            "reviewer_ref": "REVIEWER.A",
+            "execution_principal_ref": "AGENT.EXEC",
+            "owner_ref": "OWNER.A",
+            "candidate_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "reviewed_sha": "cccccccccccccccccccccccccccccccccccccccc",
+            "decision": "HOLD"
+          }
+        }
+      ]
+    }
+  ]
+}
