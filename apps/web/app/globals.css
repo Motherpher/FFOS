@@ -93,3 +93,41 @@ tbody tr:hover { background: var(--panel2); }
 .phTrace{display:grid;grid-template-columns:74px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.phTrace b{color:var(--accent);font-size:10px}.phTrace span{font-size:12px}.phTrace small{color:var(--muted);font-size:9px}
 @media(max-width:1000px){.phProjectGrid,.phFieldGrid{grid-template-columns:repeat(2,1fr)}.phPulse{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.phHeroGrid,.phProjectGrid,.phFieldGrid,.phPulse{grid-template-columns:1fr}}
+
+/* UX02 — source-linked Director experience. This view does not assert live runtime data. */
+.directorLead{max-width:760px;margin:17px 0 0;font-size:16px;line-height:1.55}
+.directorNavGroup{display:grid;gap:12px}
+.directorNavLabel{margin:0;color:#aab4bb;letter-spacing:.11em;font-size:10px;font-weight:700;text-transform:uppercase}
+.directorSecondary{padding-top:16px;border-top:1px solid var(--line)}
+.directorNavCaveat{font-size:11px;color:#85909a;line-height:1.6;margin:0}
+.directorNotice{border:1px solid #4d575f;border-left:3px solid var(--accent);padding:16px 21px;background:#151c1c;margin-bottom:32px}
+.directorNotice h2{font-size:15px;line-height:1.35;margin:0 0 8px}
+.directorNotice p{margin:0;font-size:13px;color:#b1bfbe;max-width:980px}
+.directorSectionHead{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:18px}
+.directorSectionHead h2{font-size:25px;margin:5px 0 0}
+.directorQuietLink{font-size:12px;color:#d4e5e0;text-decoration:underline;text-underline-offset:4px}
+.directorCardGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.directorTask{border:1px solid #364047;background:#12181b;padding:24px;min-width:0;display:flex;flex-direction:column;min-height:244px}
+.directorTask:hover{border-color:#729285}
+.directorTaskHeading{display:flex;align-items:center;gap:10px;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.directorIndex{color:var(--accent);font-weight:750}.directorTaskName{color:#c8d3d5}
+.directorTask h3{margin:14px 0 8px;font-size:23px;letter-spacing:-.025em;font-weight:650;line-height:1.2}
+.directorTask p{margin:0 0 22px;font-size:13px;max-width:460px}
+.directorActions{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.directorActionLink{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 14px;background:var(--accent);color:#0a0e10;font-weight:750;font-size:12px;text-align:center}
+.directorActionLink:hover{background:#e8ff91}
+.directorHelpLink{font-size:12px;text-decoration:underline;text-underline-offset:4px;color:#d0d9d8}
+.directorStateSection{margin-top:42px}
+.directorStatusGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.directorStatus{border:1px solid var(--line);background:var(--panel);padding:18px 20px;min-width:0}
+.directorStatus h3{font-size:17px;margin:12px 0 8px}.directorStatus p{font-size:12px;margin:0 0 14px}
+.directorStatus a{color:var(--accent);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.directorStateTag{display:inline-block;font-size:9px;letter-spacing:.06em;font-weight:750;color:#c0e8d0;border:1px solid #3b6756;padding:6px 8px}
+.directorStateHold{border-color:#7c6349;color:#f5d3aa}
+.directorDetails{margin-top:35px;padding:20px;background:#0e1417;border:1px solid var(--line)}
+.directorDetails summary{font-weight:700;cursor:pointer}
+.directorDetails ul{padding-left:20px}.directorDetails li{margin:10px 0}.directorDetails a{text-decoration:underline;text-underline-offset:3px;color:var(--accent)}
+.navItem:focus-visible,.directorTask a:focus-visible,.directorDetails a:focus-visible,summary:focus-visible,.logoutButton:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(min-width:1200px){.directorCardGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.directorCardGrid,.directorStatusGrid{grid-template-columns:1fr}}
+@media(max-width:760px){.sidebar{gap:20px}.directorSectionHead{align-items:flex-start;flex-direction:column}.directorTask{min-height:0}.directorTask h3{font-size:20px}.directorLead{font-size:14px}}
