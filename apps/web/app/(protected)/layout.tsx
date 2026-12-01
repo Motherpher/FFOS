@@ -13,6 +13,7 @@ const taskNav = [
 export default function ProtectedLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <div className="shell">
+      <a className="skipToContent" href="#main-content">Skip to main content</a>
       <aside className="sidebar">
         <div className="brand">
           <div className="brandMark">FF</div>
