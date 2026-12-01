@@ -1,5 +1,10 @@
 # FFOS — Form & Flöde Operating System
 
+## Cross-application workflow tag — BRQG-Flow
+
+`BRQG-Flow` identifies the ordered **Bruno → R → QGIS → GAMA** workflow under the extensible `XXX-Flow` naming convention. FFOS owns the cross-application naming register. See the [workflow tag register/reference](docs/specifications/flow-tags.json). This is descriptive metadata only; existing runtime, governance and release boundaries remain unchanged.
+
+
 FFOS is the central operating shell for Form & Flöde. It coordinates work across domains without absorbing their canonical repositories.
 
 ## New DevOps processes — operating model 1.0
