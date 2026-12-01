@@ -17,6 +17,7 @@ from jsonschema import Draft202012Validator
 from ama_fin02_semantic_modules import CANONICAL_CORE, CONTROLS
 from ama_fin02_migration import assess_transition
 from ama_fin02_host_contract import assess_host_obligations
+from ama_authorization import _canonical_scope
 
 MODEL = Path(__file__).resolve().parents[1]
 SPEC_PATH = MODEL / "ama-module-boundary-contracts.json"
@@ -42,12 +43,8 @@ def instant(value):
 
 def within(child, parent):
     # Reject ambiguous/traversal scopes instead of normalizing a privilege.
-    def valid(s):
-        return (isinstance(s, str) and bool(s) and not s.startswith("/")
-                and all(part not in ("", ".", "..") for part in s.split("/"))
-                and not any(ch in s for ch in ("%", "\\", "?", "#"))
-                and not any(ch.isspace() for ch in s))
-    return valid(child) and valid(parent) and (child == parent or child.startswith(parent + "/"))
+    return (_canonical_scope(child) and _canonical_scope(parent) and
+            (child == parent or child.startswith(parent + "/")))
 
 
 def ceiling(requested, maximum):
@@ -144,8 +141,8 @@ def conformance(p):
 
 
 def lifecycle(p):
-    return (bool(VERSION.fullmatch(p["from_version"])) and bool(VERSION.fullmatch(p["to_version"]))
-            and not p["activation_requested"] and (p["from_version"] == p["to_version"] or
+    return bool(VERSION.fullmatch(p["from_version"]) and VERSION.fullmatch(p["to_version"])
+                and not p["activation_requested"] and (p["from_version"] == p["to_version"] or
                 (p["compatibility_ref"] and p["rollback_ref"] and p["migration_review_ref"])))
 
 
@@ -284,11 +281,19 @@ def load_specs(path=SPEC_PATH):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     rows = data["modules"]
     specs = {row["id"]: row for row in rows}
-    if len(rows) != 32 or set(specs) != set(CONTROLS) or set(CHECKS) != set(CONTROLS):
+    if len(rows) != 32 or len(specs) != 32 or set(specs) != set(CONTROLS) or set(CHECKS) != set(CONTROLS):
         raise ValueError("NONCANONICAL_CONTRACT_SET")
     for name, row in specs.items():
-        if row["classification"] != ("CORE" if name in CANONICAL_CORE else "OPTIONAL"):
+        if (row["classification"] != ("CORE" if name in CANONICAL_CORE else "OPTIONAL") or
+                row["default_enabled"] is not (name in CANONICAL_CORE)):
             raise ValueError("CLASSIFICATION_DRIFT:" + name)
+        if not VERSION.fullmatch(row["contract_version"]):
+            raise ValueError("UNPINNED_SPEC_VERSION:" + name)
+        if not row["host_dependencies"] or not set(row["host_dependencies"]) <= {
+            "agent_identity", "mandate", "policy_authority", "credentials",
+            "evidence_custody", "runtime_host", "deployment_control"
+        }:
+            raise ValueError("UNKNOWN_HOST_ROLE:" + name)
         Draft202012Validator.check_schema(row["input_schema"])
     return specs
 
@@ -325,6 +330,8 @@ def assess_contract_set(inventory, configuration, *, optional_attestor=None):
     def index(values):
         return {r["id"]: r for r in values if isinstance(r, dict) and isinstance(r.get("id"), str)}
     source, by_id = index(sources), index(rows)
+    if not isinstance(configuration, dict) or configuration.get("schema") != "ama.module-boundary-configuration/v1-candidate":
+        errors.append("CONFIGURATION_SCHEMA_REQUIRED")
     if len(sources) != 32 or len(rows) != 32 or set(source) != set(specs) or set(by_id) != set(specs):
         errors.append("NONCANONICAL_CONTRACT_SET")
     for name, spec in specs.items():
@@ -332,23 +339,31 @@ def assess_contract_set(inventory, configuration, *, optional_attestor=None):
         core = name in CANONICAL_CORE
         local = []
         enabled = row.get("enabled")
-        if source.get(name, {}).get("requirement") != spec["classification"]:
-            local.append("CLASSIFICATION_DRIFT")
+        if (source.get(name, {}).get("requirement") != spec["classification"] or
+                source.get(name, {}).get("milestone") != spec["stage"]):
+            local.append("CANONICAL_CLASSIFICATION_OR_STAGE_DRIFT")
+        if set(row) - {"id", "enabled", "version", "payload", "host_obligations", "approval_ref"}:
+            local.append("UNKNOWN_CONFIGURATION_FIELD")
         if type(enabled) is not bool or (core and not enabled):
             local.append("INVALID_OR_DISABLED_CORE")
         if enabled is False:
             if row.get("payload") not in (None, {}) or row.get("version") is not None or row.get("approval_ref") is not None:
                 local.append("DISABLED_MODULE_HAS_ACTIVE_CONFIGURATION")
         elif enabled is True:
-            if not isinstance(row.get("version"), str) or not VERSION.fullmatch(row["version"]):
-                local.append("UNPINNED_CONTRACT_VERSION")
-            required_host = set(spec["host_dependencies"]) | set(source.get(name, {}).get("remaining_host_obligations", []))
+            if row.get("version") != spec["contract_version"]:
+                local.append("UNSUPPORTED_CONTRACT_VERSION")
+            source_host = source.get(name, {}).get("remaining_host_obligations", [])
+            if not isinstance(source_host, list) or any(not isinstance(x, str) for x in source_host):
+                local.append("INVALID_SOURCE_HOST_OBLIGATIONS")
+                source_host = []
+            required_host = set(spec["host_dependencies"]) | set(source_host)
             declared = row.get("host_obligations", [])
             if not isinstance(declared, list) or any(not isinstance(x, str) for x in declared) or not required_host <= set(declared):
                 local.append("HOST_OBLIGATIONS_UNDECLARED")
             if not core:
                 try:
-                    admitted = bool(row.get("approval_ref")) and optional_attestor is not None and optional_attestor(name, row) is True
+                    admitted = (isinstance(row.get("approval_ref"), str) and bool(row["approval_ref"].strip())
+                                and optional_attestor is not None and optional_attestor(name, row) is True)
                 except Exception:
                     admitted = False
                 if not admitted:
@@ -375,7 +390,11 @@ def review_contract_change(inventory, before, after):
              # Never trust a caller-provided approval boolean.
              "approval_verified": False}
             for row in config["modules"]]}
-    report = assess_transition(inventory, migration_config(before), migration_config(after))
+    try:
+        report = assess_transition(inventory, migration_config(before), migration_config(after))
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return {"status": "HOLD", "errors": ["INVALID_MIGRATION_CONFIGURATION"], "changes": [],
+                "migration_executed": False, "activation_authorized": False}
     old = {r["id"]: r for r in before["modules"]}
     for new in after["modules"]:
         prev = old.get(new["id"], {})
@@ -392,9 +411,14 @@ def review_contract_change(inventory, before, after):
 def review_host_contracts(inventory, configuration, receipts, *, head, verifier=None):
     """Retain original host obligations and add the contract's declared host roles."""
     import copy
-    expanded = copy.deepcopy(inventory)
-    specs = load_specs()
-    for row in expanded["modules"]:
-        row["remaining_host_obligations"] = sorted(set(row.get("remaining_host_obligations", [])) |
-                                                   set(specs[row["id"]]["host_dependencies"]))
-    return assess_host_obligations(expanded, configuration, receipts, head=head, verifier=verifier)
+    try:
+        expanded = copy.deepcopy(inventory)
+        specs = load_specs()
+        for row in expanded["modules"]:
+            row["remaining_host_obligations"] = sorted(set(row.get("remaining_host_obligations", [])) |
+                                                       set(specs[row["id"]]["host_dependencies"]))
+        return assess_host_obligations(expanded, configuration, receipts, head=head, verifier=verifier)
+    except (KeyError, ValueError, TypeError, AttributeError):
+        return {"status": "HOLD", "errors": ["INVALID_HOST_CONTRACT_INPUT"],
+                "candidate_bindings": [], "real_host_ready": False,
+                "activation_authorized": False}
