@@ -1,0 +1,69 @@
+{
+  "schema": "ffos.integration.evidence.kolada-r-gis-gama-live-2024.v1",
+  "observed_at_utc": "2026-12-01",
+  "source_repo": "Motherpher/FF-Spatial",
+  "source_review": "https://github.com/Motherpher/FF-Spatial/pull/57",
+  "source_commit": "1de2a0e4913e0e47a2372a26bdc418e4b8430d58",
+  "source_evidence_document": "https://github.com/Motherpher/FF-Spatial/blob/feat/wp02-gama-population-2024-live-20261201/docs/WP02-LIVE-2024-KOLADA-R-GIS-GAMA-EVIDENCE-2026-12-01.md",
+  "workflow_run_id": 46557537367,
+  "workflow_url": "https://github.com/Motherpher/FF-Spatial/actions/runs/46557537367",
+  "workflow_status": "SUCCESS",
+  "artifact": {
+    "name": "ffspatial-kolada2024-r-gis-gama-46557537367",
+    "id": 15443029952,
+    "retention_days": 14,
+    "download_inspected": true,
+    "zip_integrity": "PASS"
+  },
+  "source": {
+    "provider": "Kolada (RKA)",
+    "uri": "https://api.kolada.se/v3/data/kpi/N01951/municipality/0380/year/2024?page=1&per_page=100",
+    "municipality_id": "0380",
+    "municipality_name": "Uppsala",
+    "kpi": "N01951",
+    "year": 2024,
+    "provider_source_sha256": "ded8284c1704719ec59b15aeba3a4adf3119a1ac2e35931035137c886dd4921c",
+    "total": 248016,
+    "women": 126392,
+    "men": 121624,
+    "difference": 0
+  },
+  "geographic_source": {
+    "provider": "geoBoundaries gbOpen",
+    "source_id": "SWE-ADM2-70781695",
+    "vintage": 2017,
+    "source_feature_count": 290,
+    "derived_feature_count": 1,
+    "crs": "EPSG:3006",
+    "name_only_join": true,
+    "official_code_join_verified": false
+  },
+  "r_gis": {
+    "actual_execution": true,
+    "sqlite_integrity": "PASS",
+    "geo_package_sha256": "a25ac3c18e125180832bdfdf34afc895554ec7bb30c2ab487e9a44445073b704",
+    "independent_receipt_sha256": "cc9e3950607bdd63041319e58cd70e83d0dfcd346fb53b1c29bcbc4a3eb7a304"
+  },
+  "gama": {
+    "real_headless_execution": true,
+    "aggregated_cohort_agents": 2,
+    "calculated_total": 248016,
+    "difference": 0,
+    "docker_image_id": "sha256:9afb78e9dda5dbda44dafabcbff13a83fb379e11632419f59d9b0ead53bd5f21",
+    "gaml_sha256": "0fc9ca2b4be575e02d7569c08b4eae82c37b328397f1a6898a2f9b02a8d1896e",
+    "gama_output_csv_sha256": "357dd8ce935a938265d5b1f875503347c477164e84057a47d13281512b285fca",
+    "independent_receipt_sha256": "8ddabe6a989ded1e81a7a4dfaba153a0aee2f809f2490e8b986a98a986ba1207",
+    "spatially_explicit_agents": false,
+    "demographic_forecast": false
+  },
+  "same_run_pipeline": "Kolada public API → R sf → GeoPackage GIS → GAMA headless → independent output",
+  "limitations": {
+    "geography_vintage_gap_years": 7,
+    "official_crosswalk_verified": false,
+    "bruno_cli_executed": false,
+    "ffos_orchestrator_invoked": false,
+    "durable_storage_verified": false,
+    "production_signoff": false
+  },
+  "release_disposition": "WP02_LIVE_FUNCTIONAL_PASS_WP03_PRODUCTION_HOLD"
+}
