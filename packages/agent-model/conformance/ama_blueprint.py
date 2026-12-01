@@ -13,7 +13,7 @@ from ama_requirement_evidence import load as requirement_evidence
 from ama_blueprint_semantics import audit as audit_semantics
 from ama_realm import check_realm
 from ama_fin02_semantic_modules import validate_module_contracts, CANONICAL_CORE, CONTROLS
-from ama_module_contracts import assess_contract_set
+from ama_module_contracts import assess_contract_set, within, ceiling
 
 ROOT = Path(__file__).resolve().parents[3]
 MODEL = ROOT / "packages" / "agent-model"
@@ -115,6 +115,36 @@ def assemble(bundle, optional_modules=(), use_f8=False, *, at=None, host_trust_d
             if (cap["effect_ceiling"] != agent["effectCeiling"] or
                     set(cap["registered_capabilities"]) != {x["capabilityId"] for x in bundle["capabilities"]}):
                 problems.append("MODULE_BOUNDARY:NATIVE_CAPABILITY_MISMATCH")
+            native_cap = next((x for x in bundle["capabilities"]
+                               if x["capabilityId"] == cap["capability_id"]), None)
+            if (native_cap is None or
+                    not ceiling(cap["requested_effect"], native_cap["effectClass"]) or
+                    not any(within(cap["resource_scope"], scope) for scope in native_cap["resourceScopes"]) or
+                    set(cap["allowed_scopes"]) != set(native_cap["resourceScopes"])):
+                problems.append("MODULE_BOUNDARY:NATIVE_CAPABILITY_SCOPE_OR_EFFECT_MISMATCH")
+            flow = payloads["workflow"]
+            def matches_workflow(w):
+                return (set(flow["nodes"]) == {s["stepId"] for s in w["steps"]}
+                        and {tuple(x) for x in flow["edges"]} ==
+                            {(parent, s["stepId"]) for s in w["steps"] for parent in s["dependsOn"]}
+                        and flow["entry"] == w["entryStep"]
+                        and set(flow["terminals"]) == set(w["terminalStepIds"]))
+            if not any(matches_workflow(w) for w in bundle["workflows"]):
+                problems.append("MODULE_BOUNDARY:NATIVE_WORKFLOW_MISMATCH")
+            command = payloads["command"]
+            native_commands = {(x["token"], x["workflowRef"]["id"], x["workflowRef"]["version"])
+                               for x in bundle["commands"]}
+            if {(x["token"], x["workflow_id"], x["workflow_version"])
+                for x in command["registry"]} != native_commands:
+                problems.append("MODULE_BOUNDARY:NATIVE_COMMAND_REGISTRY_MISMATCH")
+            adapter = payloads["adapter"]
+            native_adapter = (next((x for x in bundle["toolAdapters"]
+                                   if x["adapterId"] == native_cap["adapterRef"]["id"]), None)
+                              if native_cap else None)
+            if (native_adapter is None or adapter["requested_effect"] != cap["requested_effect"]
+                    or set(adapter["supported_effects"]) != set(native_adapter["supportedEffects"])
+                    or adapter["credential_required"] is not native_adapter["credentialBindingRequired"]):
+                problems.append("MODULE_BOUNDARY:NATIVE_ADAPTER_MISMATCH")
     assessment = {
         "schema": "ama.m7.semantic-assessment/v1",
         "checks": {},
