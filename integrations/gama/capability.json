@@ -1,0 +1,14 @@
+{
+  "schema": "ffos.gama.capability-candidate/v0.1",
+  "id": "GAMA_SIMULATION",
+  "kind": "COMPUTATIONAL_TOOL",
+  "state": "CANDIDATE",
+  "repository": "Hybrismannen/Gama",
+  "source_commit": "17c2d8cac7f18787d6a6756d3d4d1dfa2f857676",
+  "runtime_image": "gamaplatform/gama@sha256:9afb78e9dda5dbda44dafabcbff13a83fb379e11632419f59d9b0ead53bd5f21",
+  "execution_mode": "SYNTHETIC_LOCAL_CLOUD_ONLY",
+  "remote_dispatch": "HOLD",
+  "cdx_admission": "PENDING",
+  "projecthub_sync": "REFERENCE_ONLY",
+  "domain_ingestion": "REVIEW_ONLY"
+}
