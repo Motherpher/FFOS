@@ -1,0 +1,64 @@
+{
+  "schema": "ffos.integration.evidence.external-population-pilot.v1",
+  "observed_at_utc": "2026-12-01T01:36:00Z",
+  "audit_type": "PRIMARY_ACTIONS_EXECUTION_AND_INDEPENDENT_DOWNLOADED_ARTIFACT_READBACK",
+  "source_repo": "Motherpher/FF-Spatial",
+  "source_pr": "https://github.com/Motherpher/FF-Spatial/pull/54",
+  "source_commit": "d3bea692d9f1e7268c061d82218df0e25a8e1d95",
+  "github_run_id": 46554422074,
+  "run_url": "https://github.com/Motherpher/FF-Spatial/actions/runs/46554422074",
+  "status": "success",
+  "artifact_name": "ffspatial-population-46554422074",
+  "artifact_id": 15443405059,
+  "artifact_retention_days": 14,
+  "public_api_sources": [
+    {
+      "provider": "Kolada (RKA)",
+      "endpoint": "https://api.kolada.se/v3/data/kpi/N01951/municipality/0380/year/2017",
+      "response_sha256": "80c7f0f21a86010ddad669cab0ae22c45142534a67206f3fa19e823f05da6ab7"
+    },
+    {
+      "provider": "geoBoundaries gbOpen",
+      "source_id": "SWE-ADM2-70781695",
+      "represented_year": 2017,
+      "reported_licence": "CC0 1.0",
+      "feature_count": 290
+    }
+  ],
+  "area": {
+    "municipality_id": "0380",
+    "municipality_name": "Uppsala",
+    "geometry_matched_by": "shapeName unique exact name",
+    "authoritative_code_crosswalk_verified": false
+  },
+  "statistic": {
+    "kpi_id": "N01951",
+    "label": "Invånare totalt, antal",
+    "year": 2017,
+    "gender": "T",
+    "population_total": 219914
+  },
+  "output": {
+    "format": "GeoPackage",
+    "file": "uppsala_population_2017_name_match.gpkg",
+    "crs": "EPSG:3006",
+    "feature_count": 1,
+    "numeric_readback_verified": true,
+    "sqlite_integrity_ok": true,
+    "output_sha256": "9f5c58db32643cf1d322b4a87f68218cadab5e0cd23678bac629d7ee1298e27a"
+  },
+  "provenance": {
+    "source_geojson_sha256": "1325bc00e83aa333877edfb7435e173d8f4b4c17a85e3a057c8dbda36e746c0c",
+    "normalized_kolada_kpi_sha256": "f3a2db27aab29164bc9b6836a7c8bf65fde1f6843488ba1e76f5b5f74ac54357",
+    "r_provenance_sha256": "d7fa43fae55f3a3429c74ca6779646ad067900ee7ce30220e6f1d0122926162e",
+    "independent_verifier_sha256": "630219e82165d026d88884c109c8b40b2230a1058246af2e5c1f967b4f028977"
+  },
+  "github_actions_storage_uploaded": true,
+  "google_drive_step": "skipped",
+  "durable_storage_verified": false,
+  "bruno_cli_executed": false,
+  "ffos_orchestrator_invoked": false,
+  "director_production_accepted": false,
+  "production_wp03_status": "HOLD",
+  "controls": "Real numerical API→R→GIS→temporary artifact pass; not an accepted FFOS Bruno/official code crosswalk/permanent storage integration."
+}

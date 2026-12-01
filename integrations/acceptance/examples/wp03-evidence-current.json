@@ -1,0 +1,72 @@
+{
+  "schema": "ffos.wp03.e2e-evidence.v1",
+  "programme_wp": "WP03",
+  "run_id": "FFOS-WP03-UPPSALA-20261201",
+  "identity": {
+    "geography_level": "municipality",
+    "geography_code": "0380",
+    "geography_vintage": "UNVERIFIED",
+    "observation_year": "2025",
+    "indicator_id": "UNSELECTED",
+    "provider": "PENDING RIGHTS-CLEARED SOURCE",
+    "licence_ref": "PENDING SOURCE RIGHTS CONFIRMATION"
+  },
+  "stages": {
+    "director_work_order": {
+      "status": "PENDING",
+      "reason": "No single approved cross-repository work order and run ID"
+    },
+    "bruno_contract": {
+      "status": "PENDING",
+      "reason": "FFOS PR #52 remains open; actual local collection reconciliation remains incomplete"
+    },
+    "provider_ingestion": {
+      "status": "PENDING",
+      "reason": "Existing Kolada run #44228146764 is API-only and independently scoped, not this run"
+    },
+    "r_transformation": {
+      "status": "PENDING",
+      "reason": "FF-Spatial R PR #40 is open; no coherent data-to-geometry run"
+    },
+    "spatial_verification": {
+      "status": "PENDING",
+      "reason": "Headless ADM1 run #43789803086 and WP02 PR #53 are distinct; ADM1 not municipality-level data"
+    },
+    "persistent_storage": {
+      "status": "PENDING",
+      "reason": "FFOS Kolada→Drive receipt belongs to separate run, not to an accepted spatial output"
+    },
+    "ffos_terminal_receipt": {
+      "status": "PENDING",
+      "reason": "No terminal FFOS↔R↔GIS↔storage acceptance receipt for this run"
+    }
+  },
+  "security_privacy_review": "PENDING",
+  "harp_source_validation": "PENDING",
+  "ama_hcc_cdx_review": "PENDING",
+  "director_decision": "PENDING",
+  "director_decision_ref": "",
+  "historical_evidence_not_correlated": [
+    {
+      "system": "FFOS",
+      "kind": "LIVE_API_AND_DRIVE_PARTIAL",
+      "run_id": "44228146764",
+      "source": "https://github.com/Motherpher/FFOS/actions/runs/44228146764",
+      "note": "Kolada identity lookup and Drive publication, NOT same analytical run as GIS"
+    },
+    {
+      "system": "FF-Spatial",
+      "kind": "LIVE_HEADLESS_GIS_PARTIAL",
+      "run_id": "43789803086",
+      "source": "https://github.com/Motherpher/FF-Spatial/actions/runs/43789803086",
+      "note": "Historic SWE ADM1 headless artifact; Drive skipped; NOT joined to Kolada"
+    },
+    {
+      "system": "FF-Spatial",
+      "kind": "TESTED_OFFLINE_CANDIDATE",
+      "pull_request": "53",
+      "source": "https://github.com/Motherpher/FF-Spatial/pull/53",
+      "note": "New verifier offline tests pass; live post-change workflow not evidenced"
+    }
+  ]
+}

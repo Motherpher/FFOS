@@ -1,0 +1,56 @@
+{
+  "schema": "ffos.integration.evidence.kolada-r-gis-gama-live-2024-rerun.v1",
+  "source_repo": "Motherpher/FF-Spatial",
+  "source_pr": "https://github.com/Motherpher/FF-Spatial/pull/57",
+  "run_url": "https://github.com/Motherpher/FF-Spatial/actions/runs/46557585997",
+  "run_id": 46557585997,
+  "source_commit": "b54c16e56f4d94d673b102c51dcb3def48a38300",
+  "status": "SUCCESS",
+  "artifact_id": 15444815346,
+  "artifact_name": "ffspatial-kolada2024-r-gis-gama-46557585997",
+  "artifact_downloaded_and_inspected": true,
+  "zip_integrity": "PASS",
+  "source": {
+    "provider": "Kolada",
+    "municipality_code": "0380",
+    "municipality": "Uppsala",
+    "kpi": "N01951",
+    "observation_year": 2024,
+    "category_K_women": 126392,
+    "category_M_men": 121624,
+    "category_T_total": 248016,
+    "difference": 0
+  },
+  "geography": {
+    "provider": "geoBoundaries gbOpen",
+    "adm": "SWE ADM2",
+    "vintage": 2017,
+    "epsg": 3006,
+    "municipality_bound_by": "unique name",
+    "authoritative_crosswalk": false
+  },
+  "r_gis": {
+    "actual_R_sf_execution": true,
+    "sqlite_quick_check": "ok",
+    "geo_package_sha256": "4d7e645a7d729e76de7b0ccd758a8320502d3e1d78eca5c1a3071c2c387a4be3",
+    "feature_count": 1,
+    "numeric_attributes_checked": true
+  },
+  "gama": {
+    "actual_headless_execution": true,
+    "agent_type": "two aggregate cohorts",
+    "computed_total": 248016,
+    "output_csv_sha256": "357dd8ce935a938265d5b1f875503347c477164e84057a47d13281512b285fca",
+    "same_run_correlation": true,
+    "spatially_explicit": false,
+    "forecast": false
+  },
+  "acceptance": {
+    "functional_analytical_test": "PASS",
+    "bruno_cli_executed": false,
+    "ffos_orchestrator_invoked": false,
+    "durable_storage_verified": false,
+    "geography_2024_verified": false,
+    "production_release": "HOLD"
+  }
+}
