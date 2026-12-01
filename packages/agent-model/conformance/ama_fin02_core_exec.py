@@ -6,6 +6,7 @@ module acceptance, host verification, production readiness, or agent build.
 from __future__ import annotations
 
 import argparse
+import copy
 import importlib.util
 import io
 import json
@@ -14,6 +15,61 @@ import unittest
 from pathlib import Path
 
 from ama_fin02_core_evidence import audit, CROSSWALK, INVENTORY, ROOT
+from ama_fin02_semantic_modules import CANONICAL_CORE
+from ama_fin02_migration import assess_transition
+from ama_fin02_host_contract import assess_host_obligations
+
+
+def guard_core_transitions(inventory: dict) -> dict:
+    """Challenge every mandatory module against downgrade and disabling.
+
+    These are *offline* migration/host contract checks, never migration or host
+    attestation. All 32 module rows are retained to preserve canonical scope.
+    """
+    sources = inventory.get("modules", [])
+    canonical = {row["id"] for row in sources if isinstance(row, dict)}
+    if len(sources) != 32 or len(canonical) != 32:
+        return {"passed": False, "records": [], "checks": 0}
+    original = {
+        "modules": [
+            {"id": row["id"], "enabled": row["id"] in CANONICAL_CORE,
+             "config_version": "1.0.0" if row["id"] in CANONICAL_CORE else None,
+             "host_obligations": list(row.get("remaining_host_obligations", []))}
+            for row in sources
+        ]
+    }
+    records = []
+    for name in sorted(CANONICAL_CORE):
+        unchanged = assess_transition(inventory, original, copy.deepcopy(original))
+        disabled = copy.deepcopy(original)
+        next(row for row in disabled["modules"] if row["id"] == name)["enabled"] = False
+        denied = assess_transition(inventory, original, disabled)
+        downgraded = copy.deepcopy(original)
+        next(row for row in downgraded["modules"] if row["id"] == name)["config_version"] = "0.9.0"
+        rollback = assess_transition(inventory, original, downgraded)
+        host = assess_host_obligations(inventory, disabled, [], head="a"*40)
+        tests = {
+            "unchanged_not_authorizing": (
+                unchanged["status"] == "NO_CHANGE" and
+                unchanged["activation_authorized"] is False
+            ),
+            "core_disabled_denied": (
+                "CORE_CANNOT_BE_DISABLED:after:" + name in denied["errors"] and
+                denied["activation_authorized"] is False
+            ),
+            "rollback_denied": (
+                "VERSION_ROLLBACK_REVIEW_REQUIRED:" + name in rollback["errors"] and
+                rollback["activation_authorized"] is False
+            ),
+            "host_disabled_denied": (
+                "DISABLED_CORE:" + name in host["errors"] and
+                host["real_host_ready"] is False
+            ),
+        }
+        records.append({"id": name, "checks": tests, "passed": all(tests.values())})
+    return {"passed": len(records) == 13 and all(x["passed"] for x in records),
+            "checks": 4 * len(records), "records": records,
+            "migration_executed": False, "host_attested": False}
 
 
 def execute(inventory: dict, crosswalk: dict, *, root: Path = ROOT) -> dict:
@@ -71,8 +127,15 @@ def execute(inventory: dict, crosswalk: dict, *, root: Path = ROOT) -> dict:
                                 "test_log": "TEST_LOAD_ERROR: " +
                                             type(exc).__name__ + ": " + str(exc)})
                 findings.append("MAPPED_CORE_TEST_LOAD_ERROR:" + module_id)
+    guards = guard_core_transitions(inventory) if not findings else {
+        "passed": False, "checks": 0, "records": [], "migration_executed": False,
+        "host_attested": False
+    }
+    if not findings and not guards["passed"]:
+        findings.append("CORE_TRANSITION_AND_HOST_GUARDS_FAILED")
     return {
         "schema": "ama.fin02.b2-core-executed-test-evidence/v1",
+        "core_migration_host_guards": guards,
         "scope": "13_CORE_MODULE_MAPPED_TEST_METHODS_ONLY",
         "status": ("EXECUTION_FAILED" if findings else
                    "MAPPED_TESTS_PASS_NOT_MODULE_ACCEPTANCE"),
