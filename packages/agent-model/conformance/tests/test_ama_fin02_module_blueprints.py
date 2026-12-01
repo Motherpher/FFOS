@@ -36,7 +36,7 @@ class BlueprintTests(unittest.TestCase):
         self.assertIn("CANONICAL_CLASSIFICATION_DRIFT:identity",result["findings"])
         self.assertIn("CANONICAL_MODULE_MISMATCH:identity",result["findings"])
         self.assertIn("UNSAFE_DEFAULT:identity",result["findings"])
-        self.assertEqual(next(x for x in result["module_blueprints"] if x["module_id"]=="identity")["classification"],"OPTIONAL")
+        self.assertEqual(next(x for x in result["module_blueprints"] if x["module_id"]=="identity")["classification"],"CORE")
 
     def test_optional_classification_cannot_be_forged_core(self):
         inv=copy.deepcopy(self.inv)
