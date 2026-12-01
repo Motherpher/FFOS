@@ -131,3 +131,7 @@ tbody tr:hover { background: var(--panel2); }
 @media(min-width:1200px){.directorCardGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.directorCardGrid,.directorStatusGrid{grid-template-columns:1fr}}
 @media(max-width:760px){.sidebar{gap:20px}.directorSectionHead{align-items:flex-start;flex-direction:column}.directorTask{min-height:0}.directorTask h3{font-size:20px}.directorLead{font-size:14px}}
+
+/* Accessible direct jump into content, visually present on keyboard focus. */
+.skipToContent{position:fixed;left:12px;top:-100px;z-index:1000;background:#FFFFFF;color:#000000;border:2px solid #018C8B;padding:12px 16px;font-weight:700;text-decoration:underline}
+.skipToContent:focus,.skipToContent:focus-visible{top:12px;outline:3px solid #E36811;outline-offset:3px}
