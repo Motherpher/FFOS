@@ -26,6 +26,24 @@ class CoreExecutionTests(unittest.TestCase):
         self.assertEqual(report["mapped_core_test_pass_count"], 13)
         self.assertEqual(report["status"], "MAPPED_TESTS_PASS_NOT_MODULE_ACCEPTANCE")
         self.assertEqual(report["core_modules_independently_accepted"], 0)
+        guards = report["core_migration_host_guards"]
+        self.assertTrue(guards["passed"])
+        self.assertEqual(guards["checks"], 52)
+        self.assertEqual(len(guards["records"]), 13)
+        self.assertFalse(guards["host_attested"])
+        self.assertFalse(guards["migration_executed"])
+        for row in guards["records"]:
+            self.assertTrue(all(row["checks"].values()), row)
+        self.assertFalse(report["release_authorized"])
+
+    def test_every_core_host_and_migration_guard_fails_on_source_spoofing(self):
+        corrupted = copy.deepcopy(self.inventory)
+        next(x for x in corrupted["modules"] if x["id"] == "mandate")[
+            "requirement"] = "OPTIONAL"
+        report = execute(corrupted, self.crosswalk)
+        self.assertEqual(report["status"], "EXECUTION_FAILED")
+        self.assertIn("CORE_INVENTORY_CLASSIFICATION_DRIFT", report["findings"])
+        self.assertEqual(report["core_migration_host_guards"]["checks"], 0)
         self.assertFalse(report["release_authorized"])
 
     def test_bad_test_mapping_cannot_be_executed_as_pass(self):
