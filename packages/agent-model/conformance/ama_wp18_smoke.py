@@ -2,6 +2,9 @@
 from __future__ import annotations
 import argparse
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
@@ -13,6 +16,7 @@ def smoke(archive_path: Path) -> dict:
     check = verify_bundle(raw)
     problems = list(check["findings"])
     count = 0
+    consumer_checked = False
     if not problems:
         with tempfile.TemporaryDirectory(prefix="ama-wp18-smoke-") as tmp:
             directory = Path(tmp)
@@ -36,9 +40,31 @@ def smoke(archive_path: Path) -> dict:
                 problems.append("PREMATURE_VERSION_PROMOTION")
             if manifest.get("adoption",{}).get("agent_deployment_authorized") is not False:
                 problems.append("AGENT_AUTHORITY_LEAK")
+            # Verify the bundled validator runs from the extracted copy,
+            # not the original repository checkout, with a hostile bundle.
+            script = (
+                "from ama_vnext import registry, validate_bundle; "
+                "schemas=registry()[1]; "
+                "assert len(schemas)>=45; "
+                "errors=validate_bundle({'schema':'INVALID'}); "
+                "assert errors and errors[0].startswith('SCHEMA:'); "
+                "print('PORTABLE_VALIDATOR_NEGATIVE_PASS')"
+            )
+            env = dict(os.environ)
+            env["PYTHONPATH"] = str(model / "conformance")
+            run = subprocess.run(
+                [sys.executable, "-c", script],
+                cwd=directory, env=env, capture_output=True, text=True,
+                timeout=60, check=False
+            )
+            consumer_checked = run.returncode == 0 and (
+                "PORTABLE_VALIDATOR_NEGATIVE_PASS" in run.stdout)
+            if not consumer_checked:
+                problems.append("EXTRACTED_VALIDATOR_NOT_OPERATIONAL")
     return {"schema": "ama.wp18.portable-smoke/v1",
             "status": "CANDIDATE_SMOKE_PASS" if not problems else "SMOKE_FAIL",
             "schema_count": count,
+            "extracted_validator_executed": consumer_checked,
             "package_sha256": check["package_sha256"],
             "findings": problems,
             "host_started": False, "agent_constructed": False,
