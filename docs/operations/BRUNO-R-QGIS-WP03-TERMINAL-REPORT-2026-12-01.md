@@ -1,0 +1,56 @@
+# WP03 terminal implementation report — Bruno → R → FF-Spatial/QGIS
+
+**Date:** 2026-12-01  
+**Reference:** `FFOS-BRQ-WP03-20261201-001`  
+**Scope:** third and final *programme* work package of exactly WP01, WP02, WP03.  
+**Implementation disposition:** **COMPLETED ON REVIEW BRANCH, OFFLINE QA PASSED**.  
+**Integrated real-data execution disposition:** **HOLD / NOT VERIFIED**.  
+**Director release:** **NOT REQUESTED OR GRANTED BY THIS REPORT**.
+
+## Delivery register
+
+| Item | Implementation / evidence | State |
+| --- | --- | --- |
+| Source-linked programme acceptance protocol | `docs/operations/BRUNO-R-QGIS-WP03-ACCEPTANCE-HANDOVER-2026-12-01.md` | COMMITTED on WP03 review branch |
+| Seven-stage fail-closed reviewer | `integrations/acceptance/wp03_e2e_gate.py` | CODE STAGED |
+| Negative and synthetic regression tests | `integrations/acceptance/test_wp03_e2e_gate.py` | **CI PASS** |
+| Actual evidence-frontier manifest | `integrations/acceptance/examples/wp03-evidence-current.json` | **HOLD**, seven stages not correlated |
+| GitHub automated non-networking gate | `.github/workflows/wp03-e2e-contract.yml` | [Run #46545600858](https://github.com/Motherpher/FFOS/actions/runs/46545600858) **SUCCESS**; steps confirm negative live-manifest HOLD check |
+| Source review | [FFOS draft PR #133](https://github.com/Motherpher/FFOS/pull/133) | OPEN, not merged |
+| Permanent source history | [FFOS archive draft PR #126](https://github.com/Motherpher/FFOS/pull/126) | OPEN, main not reconciled against actual Mac source |
+
+**Evidence rule:** CI PASS means the auditor correctly holds incomplete evidence; **not** that the programme is accepted. The last report/document commit is newer than the tested code+workflow commit; tests do not depend on these Markdown changes.
+
+## Reconciled upstream evidence
+
+- [FFOS run 44228146764](https://github.com/Motherpher/FFOS/actions/runs/44228146764): successful live public Kolada lookup and separate Google Drive publish. Not a complete GIS statistical join or common WP03 run.
+- [FF-Spatial run 43789803086](https://github.com/Motherpher/FF-Spatial/actions/runs/43789803086): successful historical headless SWE ADM1 cloud artifact; Drive publish skipped. County ADM1 is not Uppsala municipality 0380 geometry.
+- [FF-Spatial PR #53](https://github.com/Motherpher/FF-Spatial/pull/53): independent GIS evidence verification code and offline tests passed; not yet merged or post-change live accepted.
+- [FF-Spatial PRs #40](https://github.com/Motherpher/FF-Spatial/pull/40) and [#41](https://github.com/Motherpher/FF-Spatial/pull/41): R spatial pipeline and QGIS local handoff open, with #41 dependent on #40.
+- [FFOS PR #52](https://github.com/Motherpher/FFOS/pull/52): bounded Bruno CLI integration open; local manually exercised pilot is separate from durable cloud orchestrator.
+
+## Seven mandatory, currently unresolved evidence links
+
+1. **Director work order:** approved real provider/indicator/geography/vintage/rights, stable `run_id` and scope.
+2. **Bruno contract:** reviewed, pinned API request operation and runtime admission.
+3. **Provider ingestion:** same-run real provider response identity, coverage, pagination and lawful source.
+4. **R transformation:** same-run reproduced method and validated statistical outcome.
+5. **Spatial verification:** compatible boundary grain/vintage and independent R/GIS output readback + verified join.
+6. **Persistence:** approved durable destination with real object ID/version and independent hash readback of *that same result*.
+7. **Terminal FFOS receipt:** successfully correlated terminal result and separate Director review; HARP/HCC/CDX/AMA and privacy applicability.
+
+The current example evidence manifest lacks these correlated receipts by design. The auditor rejects both absent records and apparently successful records with different `run_id` values.
+
+## Release / rollback / restoration
+
+**Release gate: HOLD.** No production status promotion, new agent, secret creation, local Mac modification, dataset substitution, Drive publication, cross-repository dispatch, merge or external write occurred in this WP03 implementation. No fourth WP is created.
+
+**Rollback:** revert the PR branch changes after review, leaving historical PR and Actions evidence preserved. The implementation uses stdlib offline checks and does not create external resources.
+
+**Restoration:** fresh checkout of FFOS at reviewed commit; run `python3 -m unittest integrations/acceptance/test_wp03_e2e_gate.py -v`; run gate against the example and expect exit `2` / `HOLD`; compare against the original GitHub Actions run. Never restore secrets from GitHub.
+
+**Next programmatic admissible step (without a new WP):** complete upstream WP01/WP02 real correlated receipts and rights/approval, then rerun the WP03 evidence and independent review. Do not treat a syntactically complete manifest as proof; physically inspect real artifacts and exact identities.
+
+## Final statement
+
+The **third WP was executed as an auditable implementation and control exercise**. Its core release condition — a single rights-cleared, independently verified Bruno/API → R → compatible GIS → durable object → FFOS run — **is not presently demonstrated**. No Director final release decision is recorded or inferred. The archive and implementation remain review candidates, not an accepted production system.
