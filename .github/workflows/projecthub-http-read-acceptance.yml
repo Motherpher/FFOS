@@ -6,6 +6,7 @@ on:
       - 'modules/projecthub/**'
       - 'packages/projecthub-model/**'
       - 'scripts/projecthub-http-read-acceptance.mjs'
+      - 'scripts/director-http-read-acceptance.mjs'
       - 'scripts/projecthub-http-local-seed.mjs'
       - 'scripts/projecthub-verify-supabase-tls.sh'
       - '.github/workflows/projecthub-http-read-acceptance.yml'
@@ -43,7 +44,9 @@ jobs:
       - name: Install FFOS app packages
         run: npm install --prefix apps/web --no-audit --no-fund
       - name: Syntax check HTTP read test
-        run: node --check scripts/projecthub-http-read-acceptance.mjs
+        run: |
+          node --check scripts/projecthub-http-read-acceptance.mjs
+          node --check scripts/director-http-read-acceptance.mjs
       - name: Compile actual Next.js FFOS application
         run: npm run build --prefix apps/web
       - name: Seed CI-only Postgres projects, RLS and login
@@ -67,6 +70,7 @@ jobs:
           app_pid=$!
           trap 'kill "$app_pid" 2>/dev/null || true' EXIT
           node scripts/projecthub-http-read-acceptance.mjs
+          node scripts/director-http-read-acceptance.mjs
   protected-live-http-canary:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
