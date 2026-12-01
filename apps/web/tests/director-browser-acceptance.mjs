@@ -4,7 +4,7 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";
 
-const origin = process.env.FFOS_DIRECTOR_TEST_ORIGIN ?? "http://127.0.0.1:31981";
+const origin = process.env.FFOS_DIRECTOR_TEST_ORIGIN ?? "http://localhost:31981";
 const artifactDir = process.env.FFOS_UX_SCREENSHOT_DIR ?? "/tmp/ffos-ux-screenshots";
 const username = process.env.FFOS_DIRECTOR_USER;
 const password = process.env.FFOS_DIRECTOR_PASSWORD;
@@ -18,11 +18,13 @@ const report = {
   mock_counter_label: false, viewport_checks: [],
 };
 let browser;
+let activePage;
 let step = "BROWSER_START";
 try {
   browser = await chromium.launch({ channel: "chrome", headless: true, args: ["--no-sandbox"] });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const page = await context.newPage();
+  activePage = page;
 
   step = "ANONYMOUS_DENIAL";
   await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
@@ -89,7 +91,8 @@ try {
   report.outcome = "PASS";
   console.log(JSON.stringify(report));
 } catch (error) {
-  console.error(JSON.stringify({ ...report, step, errorClass: error?.name ?? "Unknown" }));
+  const safePath = activePage ? new URL(activePage.url()).pathname : "NONE";
+  console.error(JSON.stringify({ ...report, step, errorClass: error?.name ?? "Unknown", safePath }));
   process.exitCode = 1;
 } finally {
   if (browser) await browser.close();
