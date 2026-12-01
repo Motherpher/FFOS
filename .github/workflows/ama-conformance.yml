@@ -1,5 +1,6 @@
 name: AMA conformance
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "packages/agent-model/**"
