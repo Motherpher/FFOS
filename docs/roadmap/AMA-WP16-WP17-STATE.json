@@ -1,0 +1,60 @@
+{
+  "schema": "ama.terminal-two-wp-state/v1",
+  "operational_wps": [
+    "WP16",
+    "WP17"
+  ],
+  "retired_operational_sequence": [
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7"
+  ],
+  "historical_evidence_retained": true,
+  "previous_execution_head": "3c2b604c6fc308b1f682107bafd9facbe8a66a33",
+  "previous_execution_run": 46562941085,
+  "previous_execution_artifact_url": "https://drive.google.com/file/d/1iKlGqzSNsapTcJG1PqN_g3wE02kCU7VT/view",
+  "tracking": {
+    "fin02_issue": 38,
+    "wp16_issue": 136,
+    "wp17_issue": 137,
+    "implementation_pr": 34
+  },
+  "wp16": {
+    "state": "IN_PROGRESS",
+    "parallel_lanes": [
+      "CORE",
+      "OPTIONAL",
+      "INTEGRATION",
+      "EVIDENCE"
+    ],
+    "core_total": 13,
+    "optional_total": 19,
+    "module_total": 32,
+    "all_six_dimensions_verified": 0,
+    "frozen_release_candidate_sha": null
+  },
+  "wp17": {
+    "state": "PREPARATION_RELEASE_HOLD",
+    "independent_verifier_receipt": null,
+    "director_acceptance_receipt": null,
+    "authority_decisions": {
+      "K02": "OPEN_J2_DIRECTOR",
+      "K03": "OPEN_J2_DIRECTOR"
+    },
+    "release_authorized": false
+  },
+  "fin01": {
+    "requirements": 96,
+    "partial_test_links": 70,
+    "no_direct_test_link": 26
+  },
+  "prohibitions": {
+    "agent_build": true,
+    "agent_activation": true,
+    "pr34_merge_without_acceptance": true,
+    "self_attestation": true
+  }
+}
