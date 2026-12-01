@@ -27,6 +27,13 @@ test("Director first view shows all intended tasks without fabricated status cou
   assert.doesNotMatch(home, /counters\.map|dispatches\.map|ready to dispatch.+07/i);
 });
 
+test("Protected Director shell includes a keyboard skip link with visible focus treatment", () => {
+  assert.match(navigation, /className="skipToContent"/);
+  assert.match(navigation, /href="#main-content"/);
+  assert.match(navigation, /id="main-content"/);
+  assert.match(css, /\.skipToContent:focus/);
+});
+
 test("Historical counter remains navigable but cannot be mistaken for live data", () => {
   assert.ok(existsSync(resolve(root, "apps/web/app/(protected)/counter/page.tsx")));
   assert.match(demo, /MOCK DATA \/ NOT OPERATIONAL/);
