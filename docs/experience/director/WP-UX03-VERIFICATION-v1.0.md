@@ -1,5 +1,7 @@
 # WP-UX03 — Verification, Task Walkthrough and UX Handover v1.0
 
+> **Current execution update, 2026-12-01:** This v1 record describes the initial desk-only checks. WP03 was subsequently extended to actual Next.js build and authenticated synthetic HTTP tests, repeatable source-contract CI, and canonical FFC colour correction. **See [WP-UX03 Execution & Handover v2.0](WP-UX03-EXECUTION-AND-HANDOFF-v2.0.md) for controlling current test scope and remaining HUMAN/RENDERED REVIEW HOLD.** The original desk results below are preserved as historical evidence, not the current complete WP3 test summary.
+
 **Issue:** [FFOS #139](https://github.com/Motherpher/FFOS/issues/139) · **Execution date:** 2026-12-01 · **Source branch:** `ux/director-front-door-wp01-wp03-20261201` · **Audit class:** source-and-static prototype verification.  
 **Status:** completed *implementation and desk-based source walkthrough*; independent human/operator usability and production runtime remain **NOT TESTED**. This distinction is essential: a self-run scenario is not a user research result.
 
