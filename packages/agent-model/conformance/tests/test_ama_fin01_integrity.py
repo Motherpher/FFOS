@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 def read(p):
     return json.loads((ROOT / p).read_text(encoding="utf-8"))
 
