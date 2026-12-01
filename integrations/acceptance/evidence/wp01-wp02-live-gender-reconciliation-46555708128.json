@@ -1,0 +1,64 @@
+{
+  "schema": "ffos.integration.evidence.bruno-aligned-kolada-gender-live.v1",
+  "observed_at_utc": "2026-12-01T01:46:00Z",
+  "audit_classification": "LIVE_API_R_GIS_GENDER_RECONCILIATION_AND_INDEPENDENT_DOWNLOADED_ARTIFACT_READBACK",
+  "source_repo": "Motherpher/FF-Spatial",
+  "source_review": "https://github.com/Motherpher/FF-Spatial/pull/54",
+  "source_commit": "60b86cabe73206e122357fa747de70bcb2daac7a",
+  "source_evidence": "https://github.com/Motherpher/FF-Spatial/blob/feat/wp01-wp02-live-crosssystem-pilot-20261201/docs/WP01-WP02-LIVE-2017-GENDER-BREAKDOWN-EVIDENCE-2026-12-01.md",
+  "github_run_id": 46555708128,
+  "github_run_url": "https://github.com/Motherpher/FF-Spatial/actions/runs/46555708128",
+  "github_run_conclusion": "success",
+  "artifact_name": "ffspatial-gender-46555708128",
+  "artifact_id": 15443366354,
+  "temporary_artifact_retention_days": 14,
+  "public_source": {
+    "provider": "Kolada (RKA)",
+    "kpi": "N01951",
+    "municipality_code": "0380",
+    "municipality": "Uppsala",
+    "period": "2017",
+    "url": "https://api.kolada.se/v3/data/kpi/N01951/municipality/0380/year/2017?page=1&per_page=100",
+    "source_response_sha256": "80c7f0f21a86010ddad669cab0ae22c45142534a67206f3fa19e823f05da6ab7"
+  },
+  "gender_codes": {
+    "T": "total",
+    "M": "men",
+    "K": "women"
+  },
+  "population": {
+    "total": 219914,
+    "men": 108617,
+    "women": 111297,
+    "men_plus_women": 219914,
+    "difference": 0
+  },
+  "geometry": {
+    "provider": "geoBoundaries gbOpen",
+    "source_id": "SWE-ADM2-70781695",
+    "vintage": 2017,
+    "source_adm2_features": 290,
+    "derived_features": 1,
+    "crs": "EPSG:3006",
+    "join_basis": "EXACT_NAME_ONLY_UNVERIFIED",
+    "authoritative_code_crosswalk_verified": false
+  },
+  "independent_readback": {
+    "zip_integrity_passed": true,
+    "sqlite_integrity_ok": true,
+    "gpkg_numeric_attributes_match_kolada": true,
+    "gender_sum_exact": true,
+    "derived_gpkg_sha256": "7ccaa66c9bcd402e8c0dfb58d0f74f5a9567cabe00c7ef05483f1fa47261e071",
+    "normalized_kolada_json_sha256": "b9a4429fbc2f0be6ccea8a8a66521575c3579fd86c14801a16fd522eca664aae",
+    "r_provenance_sha256": "1b13a284028cceaf7d2d856fcf1a9420e99655398dc8a73baa32e8d40466214f",
+    "verifier_receipt_sha256": "c11db7e05e18815bc0233b1b16c53140bfe4d7f172468d270da2f8901dc7131b"
+  },
+  "bruno_request_shape_aligned": true,
+  "bruno_cli_executed": false,
+  "ffos_orchestrator_invoked": false,
+  "qgis_desktop_readback": false,
+  "google_drive_step": "skipped",
+  "durable_storage_verified": false,
+  "production_wp03_status": "HOLD",
+  "scope": "Real public API→R→GIS→temporary artifact numeric gender reconciliation. Not an FFOS-run production integration or official geographic crosswalk."
+}
