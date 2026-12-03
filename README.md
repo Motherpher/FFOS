@@ -1,5 +1,9 @@
 # FFOS — Form & Flöde Operating System
 
+> **New to FFOS? Start with the work, not the architecture.**  
+> **[Director Start Here — six practical routes](docs/experience/director/START_HERE.md)** · **[Operator Manual](docs/operator/README.md)** · **[Estate Portfolio](https://github.com/orgs/Motherpher/projects/2)** (permission required) · **[Director UX assignment #139](https://github.com/Motherpher/FFOS/issues/139)**.  
+> Choose **Overview / Work / Decisions / Risks / Systems / Evidence** to find the owning issue, understand the present truth state and identify the next safe action. **The Director guide is source-linked documentation, not a live FFOS console.** Native ProjectHub's internal baseline is accepted, but its application runtime is not deployed; GitHub Projects is a separate planning surface. No new approval, agent or dispatch authority is created by these links.
+
 FFOS is the central operating shell for Form & Flöde. It coordinates work across domains without absorbing their canonical repositories.
 
 ## New DevOps processes — operating model 1.0

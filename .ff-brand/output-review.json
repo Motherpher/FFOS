@@ -1,0 +1,61 @@
+{
+  "schema": "ff.bdh.output-review/v1",
+  "workOrder": "FFOS-UX-DIRECTOR-001/WP-UX03",
+  "reviewedBy": "OpenAI GPT-6 — automated source and code reviewer; not a Human Director or rendered-output certifier",
+  "reviewedAt": "2026-12-01",
+  "reviewType": "AI_SOURCE_AND_RENDERED_SCREENSHOT_INSPECTION",
+  "overallDisposition": "REVIEW_REQUIRED_DIRECTOR_AND_ACCESSIBILITY",
+  "reviewedFiles": [
+    "apps/web/app/(protected)/counter/page.tsx",
+    "apps/web/app/(protected)/layout.tsx",
+    "apps/web/app/(protected)/page.tsx",
+    "apps/web/app/globals.css",
+    "docs/experience/director/PROTOTYPE.html"
+  ],
+  "roomsChecked": [
+    "BDH-R01",
+    "BDH-R02",
+    "BDH-R03",
+    "BDH-R04",
+    "BDH-R05",
+    "BDH-R06",
+    "BDH-R07",
+    "BDH-R08",
+    "BDH-R09"
+  ],
+  "roomDisposition": {
+    "BDH-R01": "SOURCE_CHECKED; visual identity/master approval unverified",
+    "BDH-R02": "SOURCE_CHECKED; source paints now in pinned ten-colour FFC palette; rendered pixels unverified",
+    "BDH-R03": "SOURCE_REVIEW_ONLY; no logo asset changed; logo master comparison not performed",
+    "BDH-R04": "SOURCE_REVIEW_ONLY; keyboard/responsive checks require actual browser",
+    "BDH-R05": "SOURCE_REVIEW_ONLY; semantic/status honesty checked; real human task evidence pending",
+    "BDH-R06": "NOT_APPLICABLE_TO_PRIVATE_PROTECTED_RUNTIME_CURRENTLY; public release would need SEO evidence",
+    "BDH-R07": "SOURCE_REVIEW_ONLY; public copy/publication rights not separately accepted",
+    "BDH-R08": "SOURCE_REVIEW_ONLY; no art or external media assets generated",
+    "BDH-R09": "SOURCE_REVIEW_ONLY; design output not Director approved"
+  },
+  "evidenceRefs": {
+    "sourceInspection": "https://github.com/Motherpher/FFOS/pull/141",
+    "normativePalette": "https://github.com/Motherpher/form-flode/blob/main/09-brand/brand-design-house/COLOUR-PALETTE.md",
+    "normativeReview": "https://github.com/Motherpher/form-flode/blob/main/09-brand/brand-design-house/REVIEW-PROTOCOL.md",
+    "precedingCompiledBuild": "https://github.com/Motherpher/FFOS/actions/runs/46650281859",
+    "reviewIssue": "https://github.com/Motherpher/FFOS/issues/139",
+    "renderedScreenshotRun": "https://github.com/Motherpher/FFOS/actions/runs/46680002728",
+    "renderedScreenshots": "https://github.com/Motherpher/FFOS/actions/runs/46680002728/artifacts/15505472509",
+    "visualReviewReport": "https://github.com/Motherpher/FFOS/blob/ux/director-front-door-wp01-wp03-20261201/docs/experience/director/WP-UX03-RENDERED-REVIEW-v1.0.md"
+  },
+  "findings": [
+    "The source-level colour inventory was remapped to values in the pinned FFC palette. No forbidden corporate pair is included in the amended files.",
+    "All affected UI outputs are source review candidates; actual screenshots, visual contrast testing, keyboard/screen-reader experience and Director acceptance are not established.",
+    "The earlier FFC-BDH CI failure has not been treated as waived. A new complete check must run against this exact amended revision.",
+    "This file records a qualified source inspection and outstanding HOLD; it must not be used as evidence of rendered visual approval.",
+    "Actual rendered PNGs at 390px, 768px and 1440px were visually inspected by an AI reviewer. Initial 768px sidebar/main proportionality defect was corrected and the post-fix artifact verified task cards in two columns, stacked top navigation and no test-measured horizontal overflow.",
+    "The browser test independently confirmed skip-link keyboard focus and the working synthetic protected home. The inspection is not an independent authorised human review, production observation or comprehensive WCAG certification."
+  ],
+  "outstanding": [
+    "DIRECTOR_RENDERED_BRAND_ACCEPTANCE",
+    "INDEPENDENT_HUMAN_USABILITY",
+    "ASSISTIVE_TECHNOLOGY_AND_FULL_CONTRAST_AUDIT",
+    "PRODUCTION_RELEASE_AND_PROVIDER_READBACK"
+  ]
+}

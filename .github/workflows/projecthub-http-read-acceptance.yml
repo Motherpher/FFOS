@@ -6,6 +6,8 @@ on:
       - 'modules/projecthub/**'
       - 'packages/projecthub-model/**'
       - 'scripts/projecthub-http-read-acceptance.mjs'
+      - 'scripts/director-http-read-acceptance.mjs'
+      - 'apps/web/tests/director-browser-acceptance.mjs'
       - 'scripts/projecthub-http-local-seed.mjs'
       - 'scripts/projecthub-verify-supabase-tls.sh'
       - '.github/workflows/projecthub-http-read-acceptance.yml'
@@ -43,13 +45,17 @@ jobs:
       - name: Install FFOS app packages
         run: npm install --prefix apps/web --no-audit --no-fund
       - name: Syntax check HTTP read test
-        run: node --check scripts/projecthub-http-read-acceptance.mjs
+        run: |
+          node --check scripts/projecthub-http-read-acceptance.mjs
+          node --check scripts/director-http-read-acceptance.mjs
       - name: Compile actual Next.js FFOS application
         run: npm run build --prefix apps/web
       - name: Seed CI-only Postgres projects, RLS and login
         env:
           PROJECTHUB_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/projecthub_http_test
         run: node scripts/projecthub-http-local-seed.mjs
+      - name: Install CI-only Chrome control for rendered Director UX test
+        run: npm install --prefix apps/web --no-save --no-audit --no-fund playwright@1.55.0
       - name: Verify full authenticated Next.js HTTP read against synthetic PostgreSQL projects
         env:
           FFOS_PROJECTHUB_DATABASE_URL: postgresql://ffos_wp02_test_login:ci-local-only@localhost:5432/projecthub_http_test
@@ -67,6 +73,16 @@ jobs:
           app_pid=$!
           trap 'kill "$app_pid" 2>/dev/null || true' EXIT
           node scripts/projecthub-http-read-acceptance.mjs
+          node scripts/director-http-read-acceptance.mjs
+          FFOS_UX_SCREENSHOT_DIR="$RUNNER_TEMP/ffos-ux-screenshots" node apps/web/tests/director-browser-acceptance.mjs
+      - name: Preserve CI-only rendered Director screenshots for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ffos-director-ux-ci-screenshots
+          path: ${{ runner.temp }}/ffos-ux-screenshots/*.png
+          if-no-files-found: ignore
+          retention-days: 7
   protected-live-http-canary:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

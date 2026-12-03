@@ -1,5 +1,7 @@
 # FFOS — Operator documentation
 
+> **Fastest starting point for the Director:** [Director Start Here](../experience/director/START_HERE.md) — **Overview · Work · Decisions · Risks · Systems · Evidence**. This task-first guide links to real source Issues and current capability boundaries. It does not activate the staged FFOS web shell or confer approval. For implementation detail continue with the operator handbook below.
+
 **Guide class:** Interpretive, source-linked operator handbook. **Status:** DG-03 bounded pilot accepted on 2026-11-03 ([decision](https://github.com/Motherpher/FFOS/issues/45#issuecomment-6599403434)); independent operator usability tests pending. Not an authorisation or certification of live production functionality.  
 **Last source reconciliation:** 2026-11-03. **Work package:** FF-GH-WP03.
 

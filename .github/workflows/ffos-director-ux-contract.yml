@@ -1,0 +1,24 @@
+name: FFOS Director Experience source contract
+on:
+  pull_request:
+    paths:
+      - 'apps/web/app/**'
+      - 'apps/web/tests/director-experience.test.mjs'
+      - 'apps/web/middleware.ts'
+      - 'apps/web/README.md'
+      - 'docs/experience/director/**'
+      - '.ff-brand/output-review.json'
+      - '.github/workflows/ffos-director-ux-contract.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate task-based Director source experience without runtime effects
+        run: node --test apps/web/tests/director-experience.test.mjs
